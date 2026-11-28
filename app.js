@@ -200,7 +200,8 @@ let mix=null;
 const GC=/^[a-z0-9-]+$/.test(window.GOAT||'')&&!LOCAL,gq=[];let lastPath=null;
 function count(path,title,event){if(!GC)return;const v={path,title,event:!!event};window.goatcounter&&goatcounter.count?goatcounter.count(v):gq.push(v)}
 function visit(){const a=byHash(),p=a?'/'+a.id:'/';if(p!==lastPath){lastPath=p;count(p,a?a.title:'Home')}}
-if(GC){window.goatcounter={no_onload:true};const c=el('script',{async:true,src:'https://gc.zgo.at/count.js'});c.dataset.goatcounter='https://'+window.GOAT+'.goatcounter.com/count';c.onload=()=>{gq.splice(0).forEach(v=>goatcounter.count(v))};document.head.append(c);document.getElementById('privacy').hidden=false}
+if(GC){window.goatcounter={no_onload:true};const c=el('script',{async:true,src:'https://gc.zgo.at/count.js'});c.dataset.goatcounter='https://'+window.GOAT+'.goatcounter.com/count';c.onload=()=>{gq.splice(0).forEach(v=>goatcounter.count(v))};document.head.append(c);document.getElementById('privacy').hidden=false;
+ setTimeout(()=>fetch('https://'+window.GOAT+'.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null).then(j=>{const n=j&&String(j.count||'').trim();if(!n)return;const v=document.getElementById('visits');v.replaceChildren(el('span',{className:'vlabel',textContent:'Folks who\u2019ve dropped by the party'}),el('span',{className:'vcount',textContent:n}));v.hidden=false}).catch(()=>{}),1500)}
 function randomize(){count('dj','Let Charley DJ',true);const q=[];A.forEach(a=>a.tracks.forEach((t,i)=>{if(can(t))q.push({a,i})}));
  for(let k=q.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[q[k],q[j]]=[q[j],q[k]]}
  if(!q.length)return;mix={q,k:0};playMix()}
