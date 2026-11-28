@@ -398,3 +398,31 @@ main .mxy.wishes{margin:34px auto 30px}
  #player:not(.full) .viz{min-height:34px}
 }
 @media(max-width:700px){#player:not(.full) .lcdinfo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.06em!important;font-size:10px!important}}
+/* Press Play + Play the whole album: receiver faceplate with a knurled silver knob and pilot lamp */
+.rand .bigplay,.playall{position:relative;display:inline-flex;align-items:center;gap:16px;padding:12px 30px 12px 14px;border-radius:6px;color:#26282b;
+ background:linear-gradient(180deg,#ffffff66,#ffffff00 45%,#0000001a),repeating-linear-gradient(90deg,#dcdedf 0 1px,#c8cacc 1px 2px,#e4e6e7 2px 3px,#d1d3d5 3px 4px);
+ border:0;border-left:14px solid #7b4423;border-right:14px solid #7b4423;border-image:linear-gradient(90deg,#5a2f16,#9a5a2e 45%,#6d3a1c) 1;
+ box-shadow:0 1px 0 #fff inset,0 -2px 4px #0003 inset,0 8px 20px #0008,0 3px 0 #3b2414;transition:transform .06s,box-shadow .06s}
+.rand .bigplay svg,.playall svg{flex:0 0 auto;width:54px;height:54px;padding:15px 13px 15px 17px;box-sizing:border-box;border-radius:50%;fill:#2b2d30;
+ background:radial-gradient(circle at 50% 50%,#f4f5f6 0 38%,transparent 39%),repeating-conic-gradient(#e9ebec 0 4deg,#9da1a5 4deg 8deg),#c9ccce;
+ box-shadow:0 0 0 2px #6f7377,0 3px 6px #0007,inset 0 1px 1px #fff}
+.rand .bigplay span,.playall>span{font:700 22px/1.1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#2b2d30;text-shadow:0 1px 0 #fffa}
+.playall>span{letter-spacing:.08em;font-size:18px}
+.playall small{font:500 12px 'Helvetica Neue',Arial,sans-serif;letter-spacing:.06em;text-transform:none;color:#4a4d51;opacity:1}
+.rand .bigplay::after,.playall::after{content:"";position:absolute;right:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#7a2a12;box-shadow:inset 0 1px 2px #0008}
+.merry .rand .bigplay::after,.merry .playall::after{background:#ffb347;box-shadow:0 0 8px #ffb347,0 0 2px #fff}
+.rand .bigplay:hover svg,.playall:hover svg{filter:brightness(1.06)}
+.rand .bigplay:active,.playall:active{transform:translateY(2px);box-shadow:0 1px 0 #fff inset,0 -2px 4px #0003 inset,0 4px 10px #0007,0 1px 0 #3b2414}
+.rand .bigplay:active svg,.playall:active svg{transform:rotate(18deg)}
+.rand .bigplay:focus-visible,.playall:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@media(max-width:700px){.rand .bigplay{padding:10px 26px 10px 10px;gap:12px}.rand .bigplay span{font-size:19px}.rand .bigplay svg{width:48px;height:48px;padding:13px 11px 13px 15px}}
+.rand .bigplay span{white-space:nowrap}@media(max-width:700px){.rand .bigplay span{letter-spacing:.1em;font-size:18px}.djrow #ashtray{width:84px}}
+.tvscreen .tvplay{background:radial-gradient(circle,#f4f5f6 0 38%,transparent 39%),repeating-conic-gradient(#e9ebec 0 4deg,#9da1a5 4deg 8deg),#c9ccce;box-shadow:0 0 0 2px #6f7377,0 4px 0 #3b3d40,0 8px 18px #000a,inset 0 1px 1px #fff}.tvscreen .tvplay svg{fill:#2b2d30;width:24px;height:24px;margin-left:3px}
+/* album pages: Charley's "Merry Wishes" handwriting is the header */
+.home{display:inline-block;line-height:0}
+.homewish{display:block;width:min(360px,74vw);height:auto;filter:drop-shadow(0 2px 4px #0007)}
+.home:hover .homewish{filter:drop-shadow(0 0 8px #e9c46a66) drop-shadow(0 2px 4px #0007)}
+/* album play button: beat the older orange rules */
+.cdrow .acts .playall,.playall{background:linear-gradient(180deg,#ffffff66,#ffffff00 45%,#0000001a),repeating-linear-gradient(90deg,#dcdedf 0 1px,#c8cacc 1px 2px,#e4e6e7 2px 3px,#d1d3d5 3px 4px)!important;color:#26282b!important;border-left:14px solid #7b4423!important;border-right:14px solid #7b4423!important;border-top:0!important;border-bottom:0!important;border-image:linear-gradient(90deg,#5a2f16,#9a5a2e 45%,#6d3a1c) 1!important;padding:10px 30px 10px 12px!important;justify-content:flex-start!important;text-align:left}
+.playall>span{align-items:flex-start!important;text-align:left;font-size:17px;letter-spacing:.06em}
+.playall svg{width:50px!important;height:50px!important;padding:14px 12px 14px 16px!important;fill:#2b2d30!important}
