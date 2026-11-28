@@ -2,7 +2,7 @@
 window.INTRO = [
  "Uncle Charley was a lifelong carpenter, a passionate music lover, and a jokester who was unashamedly himself, and the world was better for it. He made you feel like the party was waiting for you. His Christmas CDs are the party.",
  "He'd pick the songs, burn the discs, and hand them out to the people he loved. Nothing matches, everything belongs, and nobody's on the naughty list when Charley's playin' DJ Santa. Now we're putting the collection back together for all to enjoy.",
- "Pick an album, turn it up, say a cheers, and pour one out for Charley."
+ "Press Play to hear every album shuffled, or pick a year and play it CD by CD. Turn it up, say a cheers, and pour one out for Charley."
 ];
 window.GOAT = ""; // GoatCounter site code; empty = no counting
 // One color set per album; gold and lights stay the same everywhere.
