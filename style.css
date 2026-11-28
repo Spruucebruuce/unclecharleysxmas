@@ -458,3 +458,19 @@ main .mxy.wishes{margin:34px auto 30px}
 /* TV play: cream disc, red triangle, ink ring */
 .tvscreen .tvplay{background:#f6eedd!important;box-shadow:0 0 0 3px #1b1410,0 6px 14px #000a!important}
 .tvscreen .tvplay svg{fill:#c4262e!important}
+/* player: no moving needles; title and artist sit still */
+@media(max-width:700px){
+ #player .viz{display:none!important}
+ #player .mq::after{display:none}
+ #player .mq{white-space:normal!important;padding:7px 9px 12px!important;line-height:1.15!important}
+ #player .mq>span{display:block;animation:none!important;transform:none!important}
+ #player .mq .mqt{display:block;font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ #player .mq .mqa{display:block;font-size:.78em;opacity:.85;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #player.full .now>.ctl{grid-row:3!important}
+ #player.full .now>#ashtray{grid-row:1/4!important}
+ #player:not(.full) .mq{flex:1 1 auto;font-size:16px!important}
+ #player:not(.full) .mq .mqt{-webkit-line-clamp:3}
+}
+@media(max-width:700px){#player .mq span,#player .mq b{animation:none!important;transform:none!important;padding-left:0!important}}
+@media(max-width:700px){#player:not(.full) .mq{font-size:15px!important;letter-spacing:.03em!important}#player:not(.full) .mq .mqt{-webkit-line-clamp:4}#player:not(.full) .mq .mqa{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
+@media(max-width:700px){#player:not(.full) .now .mq{font-size:14px!important;letter-spacing:.01em!important;padding:6px 7px 11px!important}}
