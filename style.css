@@ -320,14 +320,42 @@ main .mxy.wishes{margin:34px auto 30px}
  #player.full .bigwish{display:block;width:min(86vw,380px);height:auto;filter:drop-shadow(0 2px 6px #000a)}
  #player.full .bigcd .pdisc{width:clamp(140px,min(80vw,calc(100dvh - 600px)),420px)}
  /* collapsed: video at YouTube's 200x200 minimum, song + controls beside it */
- #player:not(.full){display:grid;grid-template-columns:200px 1fr;grid-template-rows:auto 200px}
+ #player:not(.full){display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto 200px}
  #player:not(.full) .sizebtn{grid-column:1/3;min-height:34px;font-size:16px}
  #player:not(.full) #frame{grid-column:1;grid-row:2;width:200px;height:200px}
  #player:not(.full) .now{grid-column:2;grid-row:2;display:flex!important;flex-direction:column;justify-content:space-between;gap:6px;padding:8px!important;min-width:0}
  #player:not(.full) .now #ashtray,#player:not(.full) .spline{display:none}
  #player:not(.full) .lcdinfo{margin:0!important;font-size:11px}
  #player:not(.full) #now{font-size:16px;padding:5px 7px!important;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
- #player:not(.full) .ctl{display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important;padding:6px!important;margin:0!important}
- #player:not(.full) .ctl button{height:40px;min-height:40px}
  body.playing{padding-bottom:250px}
+}
+/* phones: Winamp-style transport (dark metal, green LCD marquee, small bevel keys, EQ bars) */
+#player .mq,#player .viz{display:none}
+@media(max-width:700px){
+ #player .now{background:linear-gradient(#3b3c4a,#23242e)!important;border-top:1px solid #6d6f80!important;color:#00e000}
+ #player .lcdinfo{color:#00a800!important;font:400 14px/1 VT323,monospace!important;letter-spacing:.08em!important;text-transform:uppercase}
+ #player #now{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ #player .mq{display:block;overflow:hidden;white-space:nowrap;background:#000;border:2px solid;border-color:#15151c #8a8ca0 #8a8ca0 #15151c;padding:5px 6px;font:400 22px/1 VT323,monospace;color:#00e000;text-shadow:0 0 4px #00e00088}
+ #player .mq span{display:inline-block;padding-left:0;animation:mq 12s linear infinite}
+ @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+ .calm #player .mq span{animation:none}
+ #player .viz{display:flex;align-items:flex-end;gap:2px;height:22px;padding:2px 4px;background:#000;border:2px solid;border-color:#15151c #8a8ca0 #8a8ca0 #15151c}
+ #player .viz i{flex:1;height:15%;background:linear-gradient(to top,#00c000,#d8e000 70%,#ff3a00);animation:viz .6s ease-in-out infinite alternate paused;clip-path:inset(0)}
+ .merry #player .viz i{animation-play-state:running}
+ @keyframes viz{0%{height:12%}35%{height:85%}60%{height:40%}100%{height:100%}}
+ .calm #player .viz i{animation:none;height:30%}
+ #player .ctl{display:flex!important;gap:3px!important;padding:4px!important;margin:0!important;background:#16161d!important;border-radius:2px!important;box-shadow:inset 0 1px 0 #000!important}
+ #player .ctl button,#player #pause{flex:1;height:30px!important;min-height:30px!important;border-radius:1px!important;color:#1a1a22!important;background:linear-gradient(#e9e9ef,#a7a8b6 55%,#8b8c9c)!important;border:1px solid!important;border-color:#fff #4b4c5a #4b4c5a #fff!important;box-shadow:none!important;transition:none}
+ #player .ctl button:active{background:linear-gradient(#8b8c9c,#b5b6c3)!important;border-color:#4b4c5a #fff #fff #4b4c5a!important;transform:none!important}
+ #player .ctl button svg{width:15px!important;height:15px!important}
+ #player.full .now #ashtray{background:radial-gradient(ellipse at 50% 80%,#2c2d38,#0d0d12 75%)!important;border-color:#6d6f80!important}
+ #player:not(.full) .now{justify-content:flex-start!important;align-items:stretch!important;gap:5px!important;overflow:hidden}
+ #player:not(.full) .mq{font-size:20px;padding:4px 5px}
+ #player:not(.full) .viz{flex:1 1 auto;height:auto!important;min-height:30px}
+ #player:not(.full) .ctl button{height:36px!important;min-height:36px!important}
+ #player:not(.full) .ctl{margin-top:auto!important}
+ #player.full .now{display:grid!important;grid-template-columns:auto 1fr;column-gap:10px;row-gap:5px}
+ #player.full .now>#ashtray{grid-row:1/5}
+ #player.full .now>.lcdinfo,#player.full .now>.mq,#player.full .now>.viz,#player.full .now>.ctl{grid-column:2}
+ #player.full .now>.lcdinfo{grid-row:1!important;margin:0!important}#player.full .now>.mq{grid-row:2!important}#player.full .now>.viz{grid-row:3!important;height:34px}#player.full .now>.ctl{grid-row:4!important;grid-column:2!important}#player.full .now>#ashtray{grid-row:1/5!important}
 }

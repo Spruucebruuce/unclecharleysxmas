@@ -76,7 +76,9 @@ const BIG=el('div',{className:'bigcd'},el('div',{className:'pdisc'})),SIZE=el('b
 function full(on){P.classList.toggle('full',on);document.documentElement.classList.toggle('plfull',on&&PHONE.matches);SIZE.textContent=on?'▾  Back to the page':'▴  Big CD';SIZE.setAttribute('aria-expanded',on);requestAnimationFrame(()=>{try{dock()}catch(e){}})}
 SIZE.onclick=()=>full(!P.classList.contains('full'));
 {let y0=null;BIG.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});BIG.addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>70)full(false);y0=null},{passive:true})}
-function bigInfo(){if(!cur)return;const a=cur.a,d=BIG.firstChild;d.style.backgroundImage=a.cover?'url(art/'+a.cover+')':'';SPL.lastChild.href=(mix||!a.spotify)?ALLSPOT:a.spotify}
+const MQ=el('div',{className:'mq',ariaHidden:'true'},el('span')),VIZ=el('div',{className:'viz',ariaHidden:'true'});for(let k=0;k<14;k++){const b=el('i');b.style.animationDuration=(.35+((k*37)%9)/14)+'s';b.style.animationDelay=(-k*.13)+'s';VIZ.append(b)}
+{const n=document.getElementById('now');n.before(MQ);MQ.after(VIZ)}
+function bigInfo(){if(!cur)return;{const t=document.getElementById('now').textContent,sp=MQ.firstChild;if(sp.dataset.t!==t){sp.dataset.t=t;sp.textContent=t+'  ***  '+t+'  ***  ';sp.style.animationDuration=Math.max(8,t.length*.32)+'s'}}const a=cur.a,d=BIG.firstChild;d.style.backgroundImage=a.cover?'url(art/'+a.cover+')':'';SPL.lastChild.href=(mix||!a.spotify)?ALLSPOT:a.spotify}
 {let was=false;new MutationObserver(()=>{const on=document.body.classList.contains('playing');if(on&&!was&&PHONE.matches)full(true);if(!on)full(false);was=on}).observe(document.body,{attributes:true,attributeFilter:['class']})}
 PHONE.addEventListener('change',()=>full(P.classList.contains('full')));full(false);
 
