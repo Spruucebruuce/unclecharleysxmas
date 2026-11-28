@@ -279,3 +279,16 @@ main .mxy.wishes{margin:34px auto 30px}
 .albumsec .allgrid[hidden]{display:none}
 .albumsec .allgrid a{color:var(--paper)}
 .albumsec.valtabs{margin:8px auto 0}
+/* phones: Press Play (with the ashtray) up top, then the story; albums as a plain grid */
+.djrow{display:flex;align-items:center;justify-content:center;gap:4px}
+@media(max-width:700px){
+ #app:has(>.ledewrap){display:flex;flex-direction:column}
+ #app>.landhead{order:1}#app>.rand{order:2;margin:4px 0 18px}#app>.hits{order:3}#app>.ledewrap{order:4}#app>.albumsec{order:5}#app>.wishes{order:6;align-self:center}
+ .landhead{flex-direction:row}
+ .djrow #ashtray{width:96px;margin:0 0 0 -8px}
+ .rand .bigplay{font-size:24px;padding:14px 26px 14px 20px;gap:10px}
+ .albumsec .flow>.stage,.albumsec .flow>.arrow,.albumsec .flow>.flowinfo,.albumsec .flow>.chips,.albumsec .flow>.seewrap{display:none}
+ .albumsec .allgrid{display:grid;margin-top:18px;grid-template-columns:repeat(2,1fr);gap:20px 14px}
+ .albumsec .allgrid b{font-size:18px;margin-top:8px}
+ .albumsec .allgrid a{font-size:15px;line-height:1.3}
+}

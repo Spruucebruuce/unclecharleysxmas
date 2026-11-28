@@ -60,8 +60,9 @@ const ICON={prev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.5v
  eject:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l8 9H4zM4 16h16v3.5H4z"/></svg>'};
 const setIco=(b,i,l)=>{if(!b)return;if(b.dataset.ico!==i){b.innerHTML=ICON[i];b.dataset.ico=i}b.setAttribute('aria-label',l);b.title=l};
 const ASH=document.getElementById('ashtray');
-function ashSpot(){if(!ASH)return;const on=document.body.classList.contains('playing'),bar=document.querySelector('#player .now'),h=document.querySelector('.landhead');if(on&&bar){if(ASH.parentNode!==bar)bar.prepend(ASH)}else if(h){if(ASH.parentNode!==h)h.prepend(ASH)}else ASH.remove()}
-new MutationObserver(ashSpot).observe(document.body,{attributes:true,attributeFilter:['class']});
+const PHONE=matchMedia('(max-width:700px)');
+function ashSpot(){if(!ASH)return;const on=document.body.classList.contains('playing'),bar=document.querySelector('#player .now'),h=(PHONE.matches&&document.querySelector('.djrow'))||document.querySelector('.landhead');if(on&&bar){if(ASH.parentNode!==bar)bar.prepend(ASH)}else if(h){if(ASH.parentNode!==h)h.prepend(ASH)}else ASH.remove()}
+new MutationObserver(ashSpot).observe(document.body,{attributes:true,attributeFilter:['class']});PHONE.addEventListener('change',ashSpot);
 const SLOT=document.createElement('span');SLOT.className='minicd';if(ASH)ASH.prepend(SLOT);
 {const openCur=()=>{if(SLOT.dataset.id)location.hash=SLOT.dataset.id};SLOT.setAttribute('role','button');SLOT.tabIndex=0;SLOT.title='Open this album';SLOT.setAttribute('aria-label','Open the album that is playing');SLOT.style.cursor='pointer';SLOT.onclick=openCur;SLOT.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCur()}};window.__openCur=openCur}
 const INFO=document.createElement('span');INFO.className='lcdinfo';INFO.title='Open this album';INFO.onclick=()=>window.__openCur&&window.__openCur();{const n=document.getElementById('now');if(n)n.before(INFO)}
@@ -100,6 +101,7 @@ function flow(){
  albums.forEach(o=>{const a=o.a,name=a.albumTitle||'Christmas '+a.year;grid.append(el('li',{},el('a',{href:'#'+a.id},cover(a,'Cover of '+name)||cd(a,name),el('b',{textContent:name}),a.year+', '+o.songs+' songs')))});
  const see=el('button',{className:'seeall',ariaExpanded:'false'});see.setAttribute('aria-controls','allalbums');see.textContent='See all albums \u25BE';
  see.onclick=()=>{const op=grid.hidden;grid.hidden=!op;see.setAttribute('aria-expanded',op);see.textContent=op?'Hide the list \u25B4':'See all albums \u25BE';if(op)grid.scrollIntoView({behavior:'smooth',block:'start'})};
+ const fit=()=>{grid.hidden=PHONE.matches?false:see.getAttribute('aria-expanded')!=='true'};fit();PHONE.addEventListener('change',fit);
  return el('div',{className:'flow'},st,L,R,el('div',{className:'flowinfo'},nm,sb,el('div',{className:'flowbtns'},pl,open)),chips,el('div',{className:'seewrap'},see),grid)}
 function valentine(){app.replaceChildren(el('div',{className:'landhead'},el('h1',{className:'script',textContent:"Uncle Charley's Christmas"})),el('section',{className:'albumsec'},tabsBar('val'),el('div',{className:'valsoon'},el('div',{className:'valheart',textContent:'♥',ariaHidden:'true'}),el('b',{textContent:"Charley's Valentine's Special"}),el('p',{textContent:'A one-off he made for Valentine’s Day. Coming soon.'}))));document.title="Valentine's Special - Uncle Charley's Christmas"}
 function home(){
@@ -110,11 +112,11 @@ function home(){
   b.onclick=()=>{mix=null;LOCAL?playCd(a,i):play(a,i);location.hash=a.id};ol.append(el('li',{className:'t'},b))}}));
   hits.append(ol.children.length?ol:el('p',{textContent:'No songs found. Try part of the title.'}))};
  const djb=el('button',{className:'go bigplay',onclick:randomize,ariaLabel:'Press play: let Charley DJ, every song from every album, shuffled'});djb.innerHTML=ICON.play+'<span>Press Play</span>';
- const dj=el('div',{className:'rand'},el('div',{className:'djbox'},djb,el('span',{className:'djsub',textContent:'Let Charley DJ: every song from every album, shuffled'})),el('div',{className:'findbox'},el('span',{className:'djsub',textContent:'Or look up a song:'}),f));
+ const dj=el('div',{className:'rand'},el('div',{className:'djbox'},el('div',{className:'djrow'},djb),el('span',{className:'djsub',textContent:'Let Charley DJ: every song from every album, shuffled'})),el('div',{className:'findbox'},el('span',{className:'djsub',textContent:'Or look up a song:'}),f));
  const wish=el('img',{className:'mxy wishes',src:'art/merry-wishes-gold.webp',alt:"Merry Wishes To You & Yours, Charley (in his handwriting)"});
- app.replaceChildren((()=>{const h=el('div',{className:'landhead'},el('h1',{className:'script',textContent:"Uncle Charley's Christmas"}));if(ASH)h.prepend(ASH);return h})(),
+ app.replaceChildren((()=>{const h=el('div',{className:'landhead'},el('h1',{className:'script',textContent:"Uncle Charley's Christmas"}));return h})(),
   el('div',{className:'ledewrap'},el('div',{className:'lede'},...window.INTRO.map(t=>el('p',{textContent:t})),el('div',{className:'ledeend'},el('img',{className:'mxy note',src:'art/merry-xmas-yall.webp',alt:"Merry Xmas y'all, in Charley's handwriting"}),el('img',{className:'sig',src:'art/charley-signature-ink.webp',alt:'Charley'})))),dj,hits,list,wish);
- document.title="Uncle Charley's Christmas";
+ ashSpot();document.title="Uncle Charley's Christmas";
 }
 function page(a){
  const ol=el('ol');
