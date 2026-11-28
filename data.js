@@ -1,6 +1,6 @@
 // Public data. Song matches are from fingerprints; not all checked by ear.
 window.INTRO = [
- "Uncle Charley was a passionate music lover, a lifelong carpenter, and a jokester who was unashamedly himself... and the world was better for it. Way better. He made you feel like the party was waiting for you. His Christmas CDs ARE the party.",
+ "Uncle Charley was a passionate music lover, a lifelong carpenter, and a jokester who was unashamedly himself... and the world was better for it. Walk in the door and he'd make you feel like the party'd been waiting on you all night. These CDs? They feel like that party.",
  "If you knew him, he probably handed you one of these. Maybe two. He'd pick the songs, burn the discs, scribble a note, and hand ’em out to the people he loved. That’s you, by the way. Jazz, bluegrass, blues, a comedy bit or three, love songs “both good and bad (I know of no medium).” Nothing matches. Everything belongs. Nobody's on the naughty list when Charley's playin' DJ Santa!",
  "Somewhere in all that burning and scribbling, he got a little of his soul onto every one of these discs. Now it's here for all of us to share, from here on out. So this one's for you too. Hit Press Play and he'll shuffle every album for ya... or pick a year and go CD by CD like a respectable person. Turn it up, say a cheers, pour one out for Charley. Then pour one for yourself. He'd want that."
 ];
