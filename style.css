@@ -299,3 +299,35 @@ main .mxy.wishes{margin:34px auto 30px}
 .subbtn.sp{background:#1db954;color:#06210f}
 .subbtn.yt{background:#e62117}
 .subbtn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* phones: full-screen spinning CD while music plays; tap or swipe down to go back to the page */
+#player .bigcd,#player .sizebtn,#player .spline{display:none}
+@media(max-width:700px){
+ #player .sizebtn{display:block;width:100%;min-height:40px;border:0;border-bottom:1px solid #0006;background:#14110e;color:var(--gold);font:700 17px Rokkitt,serif;letter-spacing:.03em;cursor:pointer}
+ #player .spline{display:block;margin:0;padding:8px 14px 12px;background:#14110e;color:#e9e2d0;font-size:15px;line-height:1.35;text-align:center}
+ #player .spline a{color:#1ed760;font-weight:700}
+ #player.full{top:0;z-index:60;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 32%,#3a2c1c,#120d09 70%);overflow-y:auto;overscroll-behavior:contain}
+ #player.full .sizebtn{flex:0 0 auto;background:transparent;border-bottom-color:#ffffff22}
+ #player.full .bigcd{display:flex;flex:1 1 auto;align-items:center;justify-content:center;min-height:150px;padding:14px 0;touch-action:pan-x}
+ #player.full .bigcd .pdisc{width:clamp(150px,min(84vw,calc(100dvh - 520px)),440px);height:auto;aspect-ratio:1;box-shadow:0 18px 40px #000c,0 0 0 2px #ffffff22}
+ #player.full .bigcd .pdisc::after{width:24%;height:24%;margin:0;left:38%;top:38%}
+ #player.full #frame{flex:0 0 200px;height:200px;width:min(100%,356px);margin:0 auto;border-radius:10px;overflow:hidden}
+ #player.full .now{flex:0 0 auto;margin-top:12px}
+ #player.full .spline{flex:0 0 auto;background:transparent;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ html.plfull,html.plfull body{overflow:hidden}
+}
+@media(max-width:700px){
+ #player.full .bigcd{flex-direction:column;gap:14px}
+ #player.full .bigwish{display:block;width:min(86vw,380px);height:auto;filter:drop-shadow(0 2px 6px #000a)}
+ #player.full .bigcd .pdisc{width:clamp(140px,min(80vw,calc(100dvh - 600px)),420px)}
+ /* collapsed: video at YouTube's 200x200 minimum, song + controls beside it */
+ #player:not(.full){display:grid;grid-template-columns:200px 1fr;grid-template-rows:auto 200px}
+ #player:not(.full) .sizebtn{grid-column:1/3;min-height:34px;font-size:16px}
+ #player:not(.full) #frame{grid-column:1;grid-row:2;width:200px;height:200px}
+ #player:not(.full) .now{grid-column:2;grid-row:2;display:flex!important;flex-direction:column;justify-content:space-between;gap:6px;padding:8px!important;min-width:0}
+ #player:not(.full) .now #ashtray,#player:not(.full) .spline{display:none}
+ #player:not(.full) .lcdinfo{margin:0!important;font-size:11px}
+ #player:not(.full) #now{font-size:16px;padding:5px 7px!important;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+ #player:not(.full) .ctl{display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important;padding:6px!important;margin:0!important}
+ #player:not(.full) .ctl button{height:40px;min-height:40px}
+ body.playing{padding-bottom:250px}
+}

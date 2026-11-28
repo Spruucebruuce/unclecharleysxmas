@@ -66,10 +66,20 @@ new MutationObserver(ashSpot).observe(document.body,{attributes:true,attributeFi
 const SLOT=document.createElement('span');SLOT.className='minicd';if(ASH)ASH.prepend(SLOT);
 {const openCur=()=>{if(SLOT.dataset.id)location.hash=SLOT.dataset.id};SLOT.setAttribute('role','button');SLOT.tabIndex=0;SLOT.title='Open this album';SLOT.setAttribute('aria-label','Open the album that is playing');SLOT.style.cursor='pointer';SLOT.onclick=openCur;SLOT.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCur()}};window.__openCur=openCur}
 const INFO=document.createElement('span');INFO.className='lcdinfo';INFO.title='Open this album';INFO.onclick=()=>window.__openCur&&window.__openCur();{const n=document.getElementById('now');if(n)n.before(INFO)}
-function slotLabel(){if(!cur)return;const a=cur.a,ss=sidesOf(a),k=ss.indexOf(a)+1;
+function slotLabel(){if(!cur)return;bigInfo();const a=cur.a,ss=sidesOf(a),k=ss.indexOf(a)+1;
  if(SLOT.dataset.id!==a.id){SLOT.dataset.id=a.id;const d=el('div',{className:'pdisc'});if(a.cover)d.style.backgroundImage='url(art/'+a.cover+')';SLOT.replaceChildren(d);spin()}
  const t=(a.year?a.year+' \u00b7 ':'')+(ss.length>1?'Album '+k+' of '+ss.length:(a.albumTitle||''));if(INFO.textContent!==t)INFO.textContent=t}
 new MutationObserver(slotLabel).observe(document.getElementById('now'),{childList:true,characterData:true,subtree:true});
+const ALLSPOT='https://open.spotify.com/playlist/5z063si3vX8Jhbgtv91YTM';
+const BIG=el('div',{className:'bigcd'},el('div',{className:'pdisc'})),SIZE=el('button',{className:'sizebtn',type:'button'}),SPL=el('p',{className:'spline'});
+{const sp=el('a',{target:'_blank',rel:'noopener'});sp.textContent='Play it in the Spotify app';SPL.append('Want it with your phone locked? ',sp);BIG.append(el('img',{className:'bigwish',src:'art/merry-wishes-gold.webp',alt:'Merry Wishes To You & Yours, Charley (in his handwriting)'}));P.prepend(SIZE,BIG);P.append(SPL)}
+function full(on){P.classList.toggle('full',on);document.documentElement.classList.toggle('plfull',on&&PHONE.matches);SIZE.textContent=on?'▾  Back to the page':'▴  Big CD';SIZE.setAttribute('aria-expanded',on);requestAnimationFrame(()=>{try{dock()}catch(e){}})}
+SIZE.onclick=()=>full(!P.classList.contains('full'));
+{let y0=null;BIG.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});BIG.addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>70)full(false);y0=null},{passive:true})}
+function bigInfo(){if(!cur)return;const a=cur.a,d=BIG.firstChild;d.style.backgroundImage=a.cover?'url(art/'+a.cover+')':'';SPL.lastChild.href=(mix||!a.spotify)?ALLSPOT:a.spotify}
+{let was=false;new MutationObserver(()=>{const on=document.body.classList.contains('playing');if(on&&!was&&PHONE.matches)full(true);if(!on)full(false);was=on}).observe(document.body,{attributes:true,attributeFilter:['class']})}
+PHONE.addEventListener('change',()=>full(P.classList.contains('full')));full(false);
+
 {const d=el('section',{className:'loves'});d.innerHTML=LOVES;const w=d.querySelector('.wall'),row=el('div',{className:'wallrow'});w.replaceWith(row);row.append(w);document.getElementById('memory').before(d)}
 
 function tabsBar(on){return el('nav',{className:'tabs',ariaLabel:'Collections'},el('a',{href:'#',className:on==='xmas'?'on':'',textContent:'Christmas',ariaCurrent:on==='xmas'?'page':null}),el('a',{href:VALS.length?'#'+VALS[0].id:'#valentine',className:'val'+(on==='val'?' on':''),textContent:"♥ Valentine's Special",ariaCurrent:on==='val'?'page':null}))}
@@ -216,7 +226,7 @@ function hang(){const W=document.documentElement.clientWidth,H=innerHeight,big=W
 const cb=document.getElementById('calm');function setCalm(){document.body.classList.toggle('calm',calm.matches);cb.textContent=calm.matches?'Turn the snow and lights back on':'Turn off the snow and lights';if(!calm.matches&&merry&&!raf)snow()}
 cb.onclick=()=>{pick=calm.matches?'0':'1';try{localStorage.setItem('calm',pick)}catch(e){}setCalm()};
 hang();let rh=0;addEventListener('resize',()=>{clearTimeout(rh);rh=setTimeout(()=>{if(Math.abs(document.documentElement.clientWidth-hungAt)>4)hang()},250)});
-function spin(){const mc=document.querySelector('#player .minicd .pdisc');if(mc)mc.classList.toggle('turn',merry&&!!cur);document.querySelectorAll('.page .tvdisc .pdisc').forEach(d=>d.classList.toggle('turn',merry&&!!cur&&cur.a.album===+(d.dataset.album||0)));document.querySelectorAll('.page .disc').forEach(d=>d.classList.toggle('turn',merry&&!!cur&&location.hash.slice(1)===cur.a.id))}
+function spin(){document.querySelectorAll('#player .pdisc').forEach(mc=>mc.classList.toggle('turn',merry&&!!cur));document.querySelectorAll('.page .tvdisc .pdisc').forEach(d=>d.classList.toggle('turn',merry&&!!cur&&cur.a.album===+(d.dataset.album||0)));document.querySelectorAll('.page .disc').forEach(d=>d.classList.toggle('turn',merry&&!!cur&&location.hash.slice(1)===cur.a.id))}
 setCalm();
 function cheer(on){merry=on;setIco(document.getElementById('pause'),on?'pause':'play',on?'Pause':'Play');document.body.classList.toggle('merry',on);spin();deck();if(on&&!raf&&!calm.matches)snow()}
 function snow(){const c=sky.getContext('2d'),N=innerWidth<700?55:120,f=[...Array(N)].map(()=>({x:Math.random(),y:-Math.random(),r:1.5+Math.random()*3,v:.0006+Math.random()*.0012,w:Math.random()*6}));
@@ -257,7 +267,7 @@ function tvSet(a,name){const w=el('div',{className:'tvset'});w.innerHTML=TVSVG;
  w.append(sc,d);return w}
 let docked=false;
 function dock(){const f=document.getElementById('frame'),s=document.querySelector('.page .tvscreen');let r=null,ok=false;
- if(f&&s&&cur&&!LOCAL&&!cdMode&&!P.hidden){const pg=ALL.find(x=>x.id===location.hash.slice(1));
+ if(f&&s&&cur&&!LOCAL&&!cdMode&&!P.hidden&&!P.classList.contains('full')){const pg=ALL.find(x=>x.id===location.hash.slice(1));
   if(pg&&pg.album===cur.a.album){r=s.getBoundingClientRect();ok=r.width>=200&&r.height>=200&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth}}
  if(ok){f.classList.add('docked');f.style.left=r.left+'px';f.style.top=r.top+'px';f.style.width=r.width+'px';f.style.height=r.height+'px'}
  else if(docked||f&&f.classList.contains('docked')){f.classList.remove('docked');f.style.cssText=''}
