@@ -155,8 +155,15 @@ function flip(x){if(flipping||location.hash==='#'+x.id)return;const f=document.q
  flipping=true;f.classList.add('out');setTimeout(go,240);
  function go(){flipping=false;if(!document.querySelector('.page'))return;kept=true;location.hash=x.id}}
 let kept=false;
-function zoom(src,alt){const d=el('dialog',{className:'zoom'},el('img',{src,alt}),el('button',{className:'go',textContent:'Close',onclick:()=>d.close()}));
- d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
+function zoom(src,alt){
+ const L=[...document.querySelectorAll('.page .artbtn img')].map(i=>({src:i.getAttribute('src'),alt:i.alt}));let k=Math.max(0,L.findIndex(x=>x.src===src));if(!L.length)L.push({src,alt});
+ const img=el('img'),cnt=el('span',{className:'zcount',ariaLive:'polite'}),pv=el('button',{className:'zarrow zl',ariaLabel:'Previous photo',textContent:'‹'}),nx=el('button',{className:'zarrow zr',ariaLabel:'Next photo',textContent:'›'});
+ const show=n=>{k=(n+L.length)%L.length;img.src=L[k].src;img.alt=L[k].alt;cnt.textContent=(k+1)+' of '+L.length};
+ pv.onclick=()=>show(k-1);nx.onclick=()=>show(k+1);
+ const d=el('dialog',{className:'zoom'+(L.length>1?' multi':'')},el('div',{className:'zstage'},img,...(PHONE.matches?[]:[pv,nx])),el('div',{className:'zbar'},...(PHONE.matches?[pv]:[]),cnt,el('button',{className:'go',textContent:'Close',onclick:()=>d.close()}),...(PHONE.matches?[nx]:[])));
+ d.onkeydown=e=>{if(L.length<2)return;if(e.key==='ArrowLeft'){show(k-1);e.preventDefault()}if(e.key==='ArrowRight'){show(k+1);e.preventDefault()}};
+ {let x0=null;img.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});img.addEventListener('touchend',e=>{if(x0===null||L.length<2)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45)show(dx<0?k+1:k-1)},{passive:true})}
+ show(k);d.onclick=e=>{if(e.target===d)d.close()};d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
 function mark(){document.querySelectorAll('li.t').forEach(l=>{const on=cur&&l.dataset.k===cur.a.id+cur.i;l.classList.toggle('on',!!on);on?l.firstChild.setAttribute('aria-current','true'):l.firstChild.removeAttribute('aria-current')})}
 function play(a,i){count('play-'+a.id+'-'+(i+1),a.tracks[i].title+', '+a.tracks[i].artist,true);clearTimeout(timer);cur={a,i};P.hidden=false;document.body.classList.add('playing');const t=a.tracks[i];
  document.getElementById('now').textContent=`${t.n}. ${t.title}, ${t.artist}`;mark();
