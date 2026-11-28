@@ -2,6 +2,9 @@
 // Albums show oldest to newest by year (ties: album number, then disc). Flip the sign on y() for newest first.
 const y=a=>+(a.year||9999);window.ALBUMS.sort((p,q)=>y(p)-y(q)||p.album-q.album||p.disc-q.disc);
 const ALL=window.ALBUMS,A=ALL.filter(a=>!a.collection),VALS=ALL.filter(a=>a.collection==='valentine'),app=document.getElementById('app'),P=document.getElementById('player');
+const slugify=t=>t.toLowerCase().replace(/[\u2019']/g,'').replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function slug(a){if(!a)return'';const ss=ALL.filter(x=>x.album===a.album),k=ss.indexOf(a),base=slugify(a.albumTitle||('Christmas '+a.year));return ss.length<2||k<1?base:base+(ss.length===2?'-back':'-disc-'+(k+1))}
+function byHash(){const h=decodeURIComponent(location.hash.slice(1));return h?ALL.find(x=>x.id===h||slug(x)===h):undefined}
 const LOCAL=window.CD_AUDIO===true,can=t=>LOCAL||t.yt;let cdp=null,cdMode=false;
 let yt=null,ready=false,cur=null,skips=0,timer=0;
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
@@ -64,7 +67,7 @@ const PHONE=matchMedia('(max-width:700px)');
 function ashSpot(){if(!ASH)return;const on=document.body.classList.contains('playing'),bar=document.querySelector('#player .now'),h=(PHONE.matches&&document.querySelector('.djrow'))||document.querySelector('.landhead');if(on&&bar){if(ASH.parentNode!==bar)bar.prepend(ASH)}else if(h){if(ASH.parentNode!==h)h.prepend(ASH)}else ASH.remove()}
 new MutationObserver(ashSpot).observe(document.body,{attributes:true,attributeFilter:['class']});PHONE.addEventListener('change',ashSpot);
 const SLOT=document.createElement('span');SLOT.className='minicd';if(ASH)ASH.prepend(SLOT);
-{const openCur=()=>{if(SLOT.dataset.id)location.hash=SLOT.dataset.id};SLOT.setAttribute('role','button');SLOT.tabIndex=0;SLOT.title='Open this album';SLOT.setAttribute('aria-label','Open the album that is playing');SLOT.style.cursor='pointer';SLOT.onclick=openCur;SLOT.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCur()}};window.__openCur=openCur}
+{const openCur=()=>{if(SLOT.dataset.id)location.hash=slug(ALL.find(x=>x.id===SLOT.dataset.id))};SLOT.setAttribute('role','button');SLOT.tabIndex=0;SLOT.title='Open this album';SLOT.setAttribute('aria-label','Open the album that is playing');SLOT.style.cursor='pointer';SLOT.onclick=openCur;SLOT.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCur()}};window.__openCur=openCur}
 const INFO=document.createElement('span');INFO.className='lcdinfo';INFO.title='Open this album';INFO.onclick=()=>window.__openCur&&window.__openCur();{const n=document.getElementById('now');if(n)n.before(INFO)}
 function slotLabel(){if(!cur)return;bigInfo();const a=cur.a,ss=sidesOf(a),k=ss.indexOf(a)+1;
  if(SLOT.dataset.id!==a.id){SLOT.dataset.id=a.id;const d=el('div',{className:'pdisc'});if(a.cover)d.style.backgroundImage='url(art/'+a.cover+')';SLOT.replaceChildren(d);spin()}
@@ -84,7 +87,25 @@ PHONE.addEventListener('change',()=>full(P.classList.contains('full')));full(fal
 
 {const d=el('section',{className:'loves'});d.innerHTML=LOVES;const w=d.querySelector('.wall'),row=el('div',{className:'wallrow'});w.replaceWith(row);row.append(w);document.getElementById('memory').before(d)}
 
-function tabsBar(on){return el('nav',{className:'tabs',ariaLabel:'Collections'},el('a',{href:'#',className:on==='xmas'?'on':'',textContent:'Christmas',ariaCurrent:on==='xmas'?'page':null}),el('a',{href:VALS.length?'#'+VALS[0].id:'#valentine',className:'val'+(on==='val'?' on':''),textContent:"♥ Valentine's Special",ariaCurrent:on==='val'?'page':null}))}
+const PLANK=`<svg viewBox="0 0 320 104" aria-hidden="true"><defs>
+<filter id="bpen" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9 0.12" numOctaves="2" seed="3" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.8 1.5" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="f"/><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="f" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="bink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<g class="board">
+<path d="M10 18 Q160 9 310 15 L312 88 Q160 97 8 90 Z" fill="#d98a3d"/>
+<g filter="url(#bpen)"><path d="M10 18 Q160 9 310 15 L312 88 Q160 97 8 90 Z" fill="#e9b26a"/>
+<path d="M14 40 Q90 34 170 40 T308 36 M12 66 Q120 74 210 66 T310 70" stroke="#b36a2c" stroke-width="3" fill="none" opacity=".6"/>
+<ellipse cx="262" cy="56" rx="7" ry="10" fill="#8c4a1c"/><ellipse cx="128" cy="80" rx="5" ry="7" fill="#8c4a1c"/></g>
+<g filter="url(#bink)" fill="none" stroke="#1b1410" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 18 Q160 9 310 15 L312 88 Q160 97 8 90 Z" stroke-width="3"/>
+<path d="M14 40 Q90 34 170 40 T308 36" stroke-width="1.2" opacity=".55"/><path d="M12 66 Q120 74 210 66 T310 70" stroke-width="1.2" opacity=".55"/>
+<ellipse cx="262" cy="56" rx="7" ry="10" stroke-width="1.6"/><ellipse cx="262" cy="56" rx="12" ry="16" stroke-width="1" opacity=".5"/>
+</g>
+<g><circle cx="24" cy="28" r="4.5" fill="#9aa0a5" stroke="#1b1410" stroke-width="1.6"/><circle cx="298" cy="26" r="4.5" fill="#9aa0a5" stroke="#1b1410" stroke-width="1.6"/><circle cx="22" cy="78" r="4.5" fill="#9aa0a5" stroke="#1b1410" stroke-width="1.6"/><circle cx="300" cy="78" r="4.5" fill="#9aa0a5" stroke="#1b1410" stroke-width="1.6"/></g>
+<g class="knob"><circle cx="70" cy="53" r="30" fill="#f6eedd"/><circle cx="70" cy="53" r="30" fill="none" stroke="#1b1410" stroke-width="3" filter="url(#bink)"/><circle cx="70" cy="53" r="23" fill="none" stroke="#1b1410" stroke-width="1" opacity=".35" filter="url(#bink)"/>
+<path d="M61 38 L88 53 L61 68 Z" fill="#d42a30"/><path d="M61 38 L88 53 L61 68 Z" fill="none" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" filter="url(#bink)"/></g>
+<text x="200" y="66" text-anchor="middle" font-family="Caveat, cursive" font-weight="600" font-size="44" fill="#1b1410">Press Play</text>
+</g></svg>`;
+function tabsBar(on){return el('nav',{className:'tabs',ariaLabel:'Collections'},el('a',{href:'#',className:on==='xmas'?'on':'',textContent:'Christmas',ariaCurrent:on==='xmas'?'page':null}),el('a',{href:VALS.length?'#'+slug(VALS[0]):'#valentine',className:'val'+(on==='val'?' on':''),textContent:"♥ Valentine's Special",ariaCurrent:on==='val'?'page':null}))}
 function flow(){
  const albums=[...new Set(A.map(a=>a.album))].map(n=>{const s=sidesOf({album:n});return {a:s[0],songs:s.reduce((k,x)=>k+x.tracks.length,0),discs:s.length}});
  const st=el('div',{className:'stage',tabIndex:0,ariaLabel:'Albums. Use the left and right arrow keys to browse.'}),chips=el('div',{className:'chips',role:'group',ariaLabel:'Pick a year'});
@@ -92,15 +113,15 @@ function flow(){
  let cur=Math.floor(Math.random()*albums.length),recs=[],sx=null,moved=false;
  albums.forEach((o,i)=>{const name=o.a.albumTitle||'Christmas '+o.a.year;
   const r=el('div',{className:'rec'},cover(o.a,'Cover of '+name)||cd(o.a,name),el('span',{className:'yr',textContent:o.a.year}));
-  r.onclick=()=>{if(moved)return;i===cur?location.hash=o.a.id:go(i)};st.append(r);recs.push(r);
+  r.onclick=()=>{if(moved)return;i===cur?location.hash=slug(o.a):go(i)};st.append(r);recs.push(r);
   chips.append(el('button',{textContent:o.a.year,onclick:()=>go(i)}))});
  const lay=(off=0)=>{const w=st.clientWidth<700?120:170;
   recs.forEach((r,i)=>{const d=i-cur+off,ad=Math.abs(d),sg=Math.sign(d);
    r.style.transform='translateX('+(ad<.01?0:sg*(w*.55+ad*w*.55))+'px) translateZ('+(-Math.min(ad,1)*160-ad*40)+'px) rotateY('+(-sg*Math.min(ad,1)*55)+'deg)';
    r.style.zIndex=100-Math.round(ad*10);r.style.opacity=ad>4.5?0:1;r.style.filter='brightness('+(1-Math.min(ad,3)*.18)+')';r.classList.toggle('on',Math.round(ad*10)===0)})};
  function go(i){cur=Math.max(0,Math.min(albums.length-1,i));lay();const o=albums[cur],a=o.a;
-  nm.textContent=a.albumTitle||'Christmas '+a.year;sb.textContent=a.year+' · '+o.songs+' songs'+(o.discs>2?' on '+o.discs+' discs':'');open.href='#'+a.id;
-  pl.onclick=()=>{location.hash=a.id;setTimeout(()=>document.querySelector('.playall')?.click(),80)};
+  nm.textContent=a.albumTitle||'Christmas '+a.year;sb.textContent=a.year+' · '+o.songs+' songs'+(o.discs>2?' on '+o.discs+' discs':'');open.href='#'+slug(a);
+  pl.onclick=()=>{location.hash=slug(a);setTimeout(()=>document.querySelector('.playall')?.click(),80)};
   [...chips.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===cur))}
  const L=el('button',{className:'arrow l',ariaLabel:'Previous album',textContent:'‹',onclick:()=>go(cur-1)}),R=el('button',{className:'arrow r',ariaLabel:'Next album',textContent:'›',onclick:()=>go(cur+1)});
  st.onkeydown=e=>{if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}};
@@ -110,7 +131,7 @@ function flow(){
  st.onpointerup=up;st.onpointercancel=up;st.onpointerleave=up;
  requestAnimationFrame(()=>go(cur));addEventListener('resize',()=>lay());
  const grid=el('ul',{className:'shelf allgrid',id:'allalbums',hidden:true});
- albums.forEach(o=>{const a=o.a,name=a.albumTitle||'Christmas '+a.year;grid.append(el('li',{},el('a',{href:'#'+a.id},cover(a,'Cover of '+name)||cd(a,name),el('b',{textContent:name}),a.year+', '+o.songs+' songs')))});
+ albums.forEach(o=>{const a=o.a,name=a.albumTitle||'Christmas '+a.year;grid.append(el('li',{},el('a',{href:'#'+slug(a)},cover(a,'Cover of '+name)||cd(a,name),el('b',{textContent:name}),a.year+', '+o.songs+' songs')))});
  const see=el('button',{className:'seeall',ariaExpanded:'false'});see.setAttribute('aria-controls','allalbums');see.textContent='See all albums \u25BE';
  see.onclick=()=>{const op=grid.hidden;grid.hidden=!op;see.setAttribute('aria-expanded',op);see.textContent=op?'Hide the list \u25B4':'See all albums \u25BE';if(op)grid.scrollIntoView({behavior:'smooth',block:'start'})};
  const fit=()=>{grid.hidden=PHONE.matches?false:see.getAttribute('aria-expanded')!=='true'};fit();PHONE.addEventListener('change',fit);
@@ -121,9 +142,9 @@ function home(){
  const f=el('input',{className:'find',type:'search',placeholder:'Find a song or artist',ariaLabel:'Find a song or artist'});
  f.oninput=()=>{const q=f.value.trim().toLowerCase();hits.replaceChildren();if(q.length<2)return;
   const ol=el('ol');A.forEach(a=>a.tracks.forEach((t,i)=>{if((t.title+' '+t.artist).toLowerCase().includes(q)){const b=el('button',{disabled:!can(t)},el('span',{className:'n',textContent:'\u25B6',ariaHidden:'true'}),el('span',{},t.title,el('small',{textContent:t.artist+', '+((a.albumTitle||'Christmas '+a.year))+' ('+side(a)+')'})),el('time',{textContent:time(t.sec)}));
-  b.onclick=()=>{mix=null;LOCAL?playCd(a,i):play(a,i);location.hash=a.id};ol.append(el('li',{className:'t'},b))}}));
+  b.onclick=()=>{mix=null;LOCAL?playCd(a,i):play(a,i);location.hash=slug(a)};ol.append(el('li',{className:'t'},b))}}));
   hits.append(ol.children.length?ol:el('p',{textContent:'No songs found. Try part of the title.'}))};
- const djb=el('button',{className:'go bigplay',onclick:randomize,ariaLabel:'Press play: let Charley DJ, every song from every album, shuffled'});djb.innerHTML=ICON.play+'<span>Press Play</span>';
+ const djb=el('button',{className:'go bigplay plank',onclick:randomize,ariaLabel:'Press play: let Charley DJ, every song from every album, shuffled'});djb.innerHTML=PLANK;
  const dj=el('div',{className:'rand'},el('div',{className:'djbox'},el('div',{className:'djrow'},djb),el('span',{className:'djsub',textContent:'Let Charley DJ: every song from every album, shuffled'})),el('div',{className:'findbox subs'},el('span',{className:'djsub',textContent:'Add the albums to your playlists:'}),el('div',{className:'subbtns'},
   el('a',{className:'subbtn sp',href:'https://open.spotify.com/user/31vslitdm3ylwmhiagfgye54idka',target:'_blank',rel:'noopener',textContent:'Spotify'}),
   el('a',{className:'subbtn yt',href:'https://www.youtube.com/@UncleCharleysChristmas/playlists',target:'_blank',rel:'noopener',textContent:'YouTube'}))));
@@ -151,9 +172,9 @@ function page(a){
  document.title=a.title+" | Uncle Charley's Christmas";mark();
 }
 let flipping=false;
-function flip(x){if(flipping||location.hash==='#'+x.id)return;const f=document.querySelector('.flipper');if(calm.matches||!f)return go();
+function flip(x){if(flipping||byHash()===x)return;const f=document.querySelector('.flipper');if(calm.matches||!f)return go();
  flipping=true;f.classList.add('out');setTimeout(go,240);
- function go(){flipping=false;if(!document.querySelector('.page'))return;kept=true;location.hash=x.id}}
+ function go(){flipping=false;if(!document.querySelector('.page'))return;kept=true;location.hash=slug(x)}}
 let kept=false;
 function zoom(src,alt){
  const L=[...document.querySelectorAll('.page .artbtn img')].map(i=>({src:i.getAttribute('src'),alt:i.alt}));let k=Math.max(0,L.findIndex(x=>x.src===src));if(!L.length)L.push({src,alt});
@@ -178,7 +199,7 @@ let mix=null;
 // Anonymous counting (GoatCounter). Never in the private copy.
 const GC=/^[a-z0-9-]+$/.test(window.GOAT||'')&&!LOCAL,gq=[];let lastPath=null;
 function count(path,title,event){if(!GC)return;const v={path,title,event:!!event};window.goatcounter&&goatcounter.count?goatcounter.count(v):gq.push(v)}
-function visit(){const a=ALL.find(x=>x.id===location.hash.slice(1)),p=a?'/'+a.id:'/';if(p!==lastPath){lastPath=p;count(p,a?a.title:'Home')}}
+function visit(){const a=byHash(),p=a?'/'+a.id:'/';if(p!==lastPath){lastPath=p;count(p,a?a.title:'Home')}}
 if(GC){window.goatcounter={no_onload:true};const c=el('script',{async:true,src:'https://gc.zgo.at/count.js'});c.dataset.goatcounter='https://'+window.GOAT+'.goatcounter.com/count';c.onload=()=>{gq.splice(0).forEach(v=>goatcounter.count(v))};document.head.append(c);document.getElementById('privacy').hidden=false}
 function randomize(){count('dj','Let Charley DJ',true);const q=[];A.forEach(a=>a.tracks.forEach((t,i)=>{if(can(t))q.push({a,i})}));
  for(let k=q.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[q[k],q[j]]=[q[j],q[k]]}
@@ -186,7 +207,7 @@ function randomize(){count('dj','Let Charley DJ',true);const q=[];A.forEach(a=>a
 function playMix(){const {a,i}=mix.q[mix.k];LOCAL?playCd(a,i):play(a,i)}
 function mixStep(d){const k=mix.k+d;if(k<0)return;if(k>=mix.q.length)return randomize();mix.k=k;playMix()}
 function nextSide(){const s=sidesOf(cur.a),n=s[s.indexOf(cur.a)+1];if(!n)return false;
- const watching=location.hash==='#'+cur.a.id;
+ const watching=byHash()===cur.a;
  if(cdMode)playCd(n);else{const i=n.tracks.findIndex(t=>t.yt);if(i<0)return false;play(n,i)}
  if(watching)flip(n);return true}
 function starts(a){let x=0;return a.tracks.map(t=>{const s=x;x+=t.frames/75;return s})}
@@ -235,7 +256,7 @@ function hang(){const W=document.documentElement.clientWidth,H=innerHeight,big=W
 const cb=document.getElementById('calm');function setCalm(){document.body.classList.toggle('calm',calm.matches);cb.textContent=calm.matches?'Turn the snow and lights back on':'Turn off the snow and lights';if(!calm.matches&&merry&&!raf)snow()}
 cb.onclick=()=>{pick=calm.matches?'0':'1';try{localStorage.setItem('calm',pick)}catch(e){}setCalm()};
 hang();let rh=0;addEventListener('resize',()=>{clearTimeout(rh);rh=setTimeout(()=>{if(Math.abs(document.documentElement.clientWidth-hungAt)>4)hang()},250)});
-function spin(){document.querySelectorAll('#player .pdisc').forEach(mc=>mc.classList.toggle('turn',merry&&!!cur));document.querySelectorAll('.page .tvdisc .pdisc').forEach(d=>d.classList.toggle('turn',merry&&!!cur&&cur.a.album===+(d.dataset.album||0)));document.querySelectorAll('.page .disc').forEach(d=>d.classList.toggle('turn',merry&&!!cur&&location.hash.slice(1)===cur.a.id))}
+function spin(){document.querySelectorAll('#player .pdisc').forEach(mc=>mc.classList.toggle('turn',merry&&!!cur));document.querySelectorAll('.page .tvdisc .pdisc').forEach(d=>d.classList.toggle('turn',merry&&!!cur&&cur.a.album===+(d.dataset.album||0)));document.querySelectorAll('.page .disc').forEach(d=>d.classList.toggle('turn',merry&&!!cur&&byHash()===cur.a))}
 setCalm();
 function cheer(on){merry=on;setIco(document.getElementById('pause'),on?'pause':'play',on?'Pause':'Play');document.body.classList.toggle('merry',on);spin();deck();if(on&&!raf&&!calm.matches)snow()}
 function snow(){const c=sky.getContext('2d'),N=innerWidth<700?55:120,f=[...Array(N)].map(()=>({x:Math.random(),y:-Math.random(),r:1.5+Math.random()*3,v:.0006+Math.random()*.0012,w:Math.random()*6}));
@@ -253,7 +274,7 @@ const pz=document.getElementById('pause');pz.onclick=()=>{if(!cur)return;if(cdMo
 document.getElementById('next').onclick=()=>step(1);document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('close').onclick=()=>{mix=null;clearTimeout(timer);stopCd();if(ready)yt.stopVideo();cur=null;cheer(false);P.hidden=true;document.body.classList.remove('playing');mark()};
 function paint(a){const T=window.THEMES||{},t=(a&&T[a.album])||T.home||T[1];for(const k in t)document.documentElement.style.setProperty('--'+k,t[k])}
-function route(){setTimeout(visit,50);const a=ALL.find(x=>x.id===location.hash.slice(1));document.querySelector('header').hidden=!a;paint(a);a?page(a):location.hash==='#valentine'?(VALS.length?location.replace('#'+VALS[0].id):valentine()):home();show();if(cdMode)track();if(kept){kept=false;if(!calm.matches)document.querySelector('.flipper')?.classList.add('in');document.querySelector(`[data-side="${location.hash.slice(1)}"]`)?.focus({preventScroll:true})}else scrollTo(0,0)}
+function route(){setTimeout(visit,50);const a=byHash();if(a&&decodeURIComponent(location.hash.slice(1))!==slug(a)){location.replace('#'+slug(a));return}document.querySelector('header').hidden=!a;paint(a);a?page(a):location.hash==='#valentine'?(VALS.length?location.replace('#'+slug(VALS[0])):valentine()):home();show();if(cdMode)track();if(kept){kept=false;if(!calm.matches)document.querySelector('.flipper')?.classList.add('in');document.querySelector(`[data-side="${byHash()?.id}"]`)?.focus({preventScroll:true})}else scrollTo(0,0)}
 if(LOCAL)document.getElementById('foot').textContent="Private copy. Play CD plays Charley's disc exactly as burned. Tap a song to jump to it on the disc.";
 const M=document.getElementById('memory'),F=document.getElementById('memform'),note=document.getElementById('memnote'),URL_=window.MESSAGE_URL;
 M.hidden=!URL_&&!LOCAL;
@@ -276,7 +297,7 @@ function tvSet(a,name){const w=el('div',{className:'tvset'});w.innerHTML=TVSVG;
  w.append(sc,d);return w}
 let docked=false;
 function dock(){const f=document.getElementById('frame'),s=document.querySelector('.page .tvscreen');let r=null,ok=false;
- if(f&&s&&cur&&!LOCAL&&!cdMode&&!P.hidden&&!P.classList.contains('full')){const pg=ALL.find(x=>x.id===location.hash.slice(1));
+ if(f&&s&&cur&&!LOCAL&&!cdMode&&!P.hidden&&!P.classList.contains('full')){const pg=byHash();
   if(pg&&pg.album===cur.a.album){r=s.getBoundingClientRect();ok=r.width>=200&&r.height>=200&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth}}
  if(ok){f.classList.add('docked');f.style.left=r.left+'px';f.style.top=r.top+'px';f.style.width=r.width+'px';f.style.height=r.height+'px'}
  else if(docked||f&&f.classList.contains('docked')){f.classList.remove('docked');f.style.cssText=''}

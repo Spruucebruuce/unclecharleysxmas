@@ -435,3 +435,26 @@ main .mxy.wishes{margin:34px auto 30px}
  .lede .mxy.note{width:min(190px,50vw)}
  .ledeend .sig{width:96px}
 }
+/* Press Play: a hand-drawn knotty-pine sign, nailed up crooked (matches Charley's wall drawing) */
+.rand .bigplay.plank{display:block;width:min(330px,80vw);padding:0!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;border-radius:0;transform:rotate(-2deg);filter:drop-shadow(0 8px 10px #0008);transition:transform .15s}
+.rand .bigplay.plank::after{display:none}
+.rand .bigplay.plank svg{display:block;width:100%;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;fill:none}
+.rand .bigplay.plank:hover{transform:rotate(0deg) scale(1.02)}
+.rand .bigplay.plank:active{transform:rotate(0deg) translateY(3px) scale(.99);filter:drop-shadow(0 3px 4px #0008)}
+.rand .bigplay.plank .knob{transform-origin:70px 53px;transform-box:view-box;transition:transform .3s}
+.rand .bigplay.plank:hover .knob{transform:rotate(-8deg)}
+.merry .rand .bigplay.plank .knob{animation:knobspin 3s linear infinite}
+@keyframes knobspin{to{transform:rotate(360deg)}}
+.calm .rand .bigplay.plank .knob{animation:none}
+@media(max-width:700px){.rand .bigplay.plank{width:min(250px,64vw)}.djrow #ashtray{width:80px}}
+/* Play the whole album: same pine board with an ink outline */
+.cdrow .acts .playall,.playall{background:linear-gradient(176deg,#ffffff22,transparent 50%),repeating-linear-gradient(178deg,#e9b26a 0 9px,#e2a55c 9px 11px,#e9b26a 11px 23px,#d99a52 23px 24px)!important;color:#1b1410!important;border:3px solid #1b1410!important;border-image:none!important;border-radius:10px 4px 12px 5px/5px 12px 4px 10px!important;box-shadow:0 6px 12px #0007!important;padding:10px 22px 10px 12px!important;transform:rotate(-.6deg)}
+.playall::after{display:none}
+.playall svg{background:#f6eedd!important;box-shadow:0 0 0 3px #1b1410!important;fill:#c4262e!important;width:46px!important;height:46px!important;padding:12px 10px 12px 14px!important}
+.playall>span{font:600 28px/1 Caveat,cursive!important;letter-spacing:0!important;text-transform:none!important;color:#1b1410!important;text-shadow:none!important}
+.playall small{font:600 14px Rokkitt,serif!important;color:#4a2a12!important}
+.playall:hover{transform:rotate(0)}
+.playall:active{transform:translateY(2px)}
+/* TV play: cream disc, red triangle, ink ring */
+.tvscreen .tvplay{background:#f6eedd!important;box-shadow:0 0 0 3px #1b1410,0 6px 14px #000a!important}
+.tvscreen .tvplay svg{fill:#c4262e!important}
