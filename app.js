@@ -112,10 +112,12 @@ function home(){
   b.onclick=()=>{mix=null;LOCAL?playCd(a,i):play(a,i);location.hash=a.id};ol.append(el('li',{className:'t'},b))}}));
   hits.append(ol.children.length?ol:el('p',{textContent:'No songs found. Try part of the title.'}))};
  const djb=el('button',{className:'go bigplay',onclick:randomize,ariaLabel:'Press play: let Charley DJ, every song from every album, shuffled'});djb.innerHTML=ICON.play+'<span>Press Play</span>';
- const dj=el('div',{className:'rand'},el('div',{className:'djbox'},el('div',{className:'djrow'},djb),el('span',{className:'djsub',textContent:'Let Charley DJ: every song from every album, shuffled'})),el('div',{className:'findbox'},el('span',{className:'djsub',textContent:'Or look up a song:'}),f));
+ const dj=el('div',{className:'rand'},el('div',{className:'djbox'},el('div',{className:'djrow'},djb),el('span',{className:'djsub',textContent:'Let Charley DJ: every song from every album, shuffled'})),el('div',{className:'findbox subs'},el('span',{className:'djsub',textContent:'Add the albums to your playlists:'}),el('div',{className:'subbtns'},
+  el('a',{className:'subbtn sp',href:'https://open.spotify.com/user/31vslitdm3ylwmhiagfgye54idka',target:'_blank',rel:'noopener',textContent:'Spotify'}),
+  el('a',{className:'subbtn yt',href:'https://www.youtube.com/@UncleCharleysChristmas/playlists',target:'_blank',rel:'noopener',textContent:'YouTube'}))));
  const wish=el('img',{className:'mxy wishes',src:'art/merry-wishes-gold.webp',alt:"Merry Wishes To You & Yours, Charley (in his handwriting)"});
  app.replaceChildren((()=>{const h=el('div',{className:'landhead'},el('h1',{className:'script',textContent:"Uncle Charley's Christmas"}));return h})(),
-  el('div',{className:'ledewrap'},el('div',{className:'lede'},...window.INTRO.map(t=>el('p',{textContent:t})),el('div',{className:'ledeend'},el('img',{className:'mxy note',src:'art/merry-xmas-yall.webp',alt:"Merry Xmas y'all, in Charley's handwriting"}),el('img',{className:'sig',src:'art/charley-signature-ink.webp',alt:'Charley'})))),dj,hits,list,wish);
+  el('div',{className:'ledewrap'},el('div',{className:'lede'},...window.INTRO.map(t=>el('p',{textContent:t})),el('div',{className:'ledeend'},el('img',{className:'mxy note',src:'art/merry-xmas-yall.webp',alt:"Merry Xmas y'all, in Charley's handwriting"}),el('img',{className:'sig',src:'art/charley-signature-ink.webp',alt:'Charley'})))),dj,list,wish);
  ashSpot();document.title="Uncle Charley's Christmas";
 }
 function page(a){

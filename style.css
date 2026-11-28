@@ -292,3 +292,10 @@ main .mxy.wishes{margin:34px auto 30px}
  .albumsec .allgrid b{font-size:18px;margin-top:8px}
  .albumsec .allgrid a{font-size:15px;line-height:1.3}
 }
+/* playlist links in place of the song search */
+.subbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.subbtn{display:inline-flex;align-items:center;justify-content:center;min-width:140px;min-height:50px;padding:12px 22px;border-radius:12px;font:700 21px Rokkitt,serif;text-decoration:none;color:#fff;box-shadow:0 4px 0 #0007}
+.subbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #0007}
+.subbtn.sp{background:#1db954;color:#06210f}
+.subbtn.yt{background:#e62117}
+.subbtn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
