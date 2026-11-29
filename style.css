@@ -479,3 +479,21 @@ main .mxy.wishes{margin:34px auto 30px}
 #visits .vlabel{font:600 22px/1 Caveat,cursive;color:var(--gold)}
 #visits .vcount{display:inline-block;min-width:4ch;padding:6px 14px;border-radius:4px;background:linear-gradient(#0a0c1d,#12163a 55%,#0a0c1d);border:2px solid;border-color:#55585c #f2f3f4 #f2f3f4 #55585c;color:#b9c6ff;font:600 22px/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.12em;text-shadow:0 0 6px #7f6bff,0 0 2px #c9d2ff;box-shadow:inset 0 0 14px #5b4bff55}
 #player .spline a{white-space:nowrap}
+/* phones: an obvious ✕ to close the player, top-right */
+#player .plx{display:none}
+@media(max-width:700px){
+ #player .plx{display:grid;place-items:center;position:absolute;top:0;right:0;z-index:3;width:44px;height:40px;border:0;border-left:1px solid #ffffff22;background:transparent;color:var(--gold);font:700 22px/1 Rokkitt,serif;cursor:pointer}
+ #player:not(.full) .plx{height:34px;font-size:20px}
+ #player .plx:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+ #player .sizebtn{padding-right:44px;padding-left:44px}
+ #player{position:fixed}
+ #player.full .plx{position:sticky;margin-left:auto;margin-bottom:-40px;top:0}
+}
+/* desktop: slim bar above the video with the same ✕ */
+@media(min-width:701px){
+ #player{padding-top:32px;background:#14110e}
+ #player .plx{display:grid;place-items:center;position:absolute;top:0;right:0;z-index:3;width:40px;height:32px;border:0;background:transparent;color:var(--gold);font:700 20px/1 Rokkitt,serif;cursor:pointer}
+ #player .plx:hover{background:#ffffff14}
+ #player .plx:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+ #player::before{content:"Now playing";position:absolute;top:0;left:12px;height:32px;line-height:32px;font:600 19px/32px Caveat,cursive;color:var(--gold)}
+}
