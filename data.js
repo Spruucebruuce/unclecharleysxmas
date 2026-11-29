@@ -444,7 +444,7 @@ window.ALBUMS = [
     "title": "Port Tobacco",
     "artist": "Tony Rice",
     "sec": 290,
-    "yt": "4ZpsUHd-Msw",
+    "yt": "ouJAdU2Ks48",
     "frames": 21723
    },
    {
@@ -1098,7 +1098,7 @@ window.ALBUMS = [
     "title": "My Favorite Things",
     "artist": "Tony Rice Unit",
     "sec": 318,
-    "yt": "HlqRUkxATGk",
+    "yt": "hRmLMDkzNq4",
     "frames": 23850
    },
    {
@@ -1170,7 +1170,7 @@ window.ALBUMS = [
     "title": "A Child Is Born",
     "artist": "Tony Rice Unit",
     "sec": 216,
-    "yt": "TgRNsyI4T00",
+    "yt": "LefyANkaoNs",
     "frames": 16178
    },
    {
