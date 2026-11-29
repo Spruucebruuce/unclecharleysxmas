@@ -18,8 +18,8 @@ li.t button{display:grid;grid-template-columns:2em 1fr auto;gap:12px;width:100%;
 li.t+li.t{border-top:1px solid var(--line)}li.t button:hover{background:#e8e0ca}
 li.t small{display:block;color:#55625c;font-size:16px}li.t .n,li.t time{font-variant-numeric:tabular-nums;color:#55625c}
 li.on button{background:#e8d7a6!important;box-shadow:inset 5px 0 var(--berry)}
-.find{font:inherit;width:100%;max-width:420px;padding:11px 14px;border:0;border-radius:6px;margin-bottom:26px;background:var(--paper);color:var(--ink)}
-.hits{margin-bottom:30px}.hits a{display:block;padding:10px 20px}
+
+
 #player{position:fixed;right:16px;bottom:16px;width:360px;background:var(--deep);border-radius:8px;overflow:hidden;box-shadow:0 8px 40px #000a}
 #frame{aspect-ratio:16/9;background:#000}#frame iframe{width:100%;height:100%;border:0;display:block}
 .now{padding:12px 14px}.now p{margin:0 0 8px}.ctl{display:flex;gap:8px}.ctl button{flex:1;padding:8px;font-size:16px}
@@ -66,8 +66,8 @@ h1.script{font:600 clamp(52px,10vw,96px)/1 Caveat,cursive;color:var(--gold);max-
 .lede{font-weight:700}
 .rand{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 24px}.rand button{font-size:20px;padding:13px 26px}.now .ctl button{padding:8px 4px}
 
-h1.script,.lede{text-align:center;margin-left:auto;margin-right:auto}.lede{text-wrap:pretty}.rand{justify-content:center}.find{display:block;margin-left:auto;margin-right:auto}
-.shelf{grid-template-columns:repeat(auto-fit,minmax(230px,300px));justify-content:center;text-align:center}.hits{max-width:40em;margin-left:auto;margin-right:auto}
+h1.script,.lede{text-align:center;margin-left:auto;margin-right:auto}.lede{text-wrap:pretty}.rand{justify-content:center}
+.shelf{grid-template-columns:repeat(auto-fit,minmax(230px,300px));justify-content:center;text-align:center}
 @media(max-width:760px){header{padding-top:58px}main>h1.script{margin-top:44px}}
 
 .calm .disc,.calm .glass,.calm .flipper{animation:none!important}.calm #lights,.calm #snow{display:none}
@@ -110,10 +110,7 @@ body{transition:background-color .6s}
 .deck .ctl button:disabled{opacity:.55}
 .deck .song[hidden]{display:none}
 
-/* Big Walkman play key on the home page, and Charley's handwriting under it */
-.rand .bigplay{display:inline-flex;align-items:center;gap:14px;font:700 28px Rokkitt,serif;padding:16px 40px 16px 30px;border-radius:14px;color:#fff;background:linear-gradient(#ff9a4d,#e2581a);border:1px solid #99360c;box-shadow:0 5px 0 #86300b,0 10px 24px #0007,inset 0 1px 0 #ffd2b0;transition:transform .05s}
-.rand .bigplay:active{transform:translateY(3px);box-shadow:0 2px 0 #86300b,0 6px 14px #0007}
-.rand .bigplay svg{width:34px;height:34px;fill:#fff}
+/* Charley's handwriting under the play sign */
 .rand .djsub{font-size:18px;text-align:center}
 .mxy{display:block;width:min(560px,86vw);height:auto;margin:22px auto 4px;opacity:.95}
 
@@ -133,10 +130,8 @@ body{transition:background-color .6s}
 .mxy.wishes{display:block;width:min(680px,92vw);margin:4px auto 22px}
 .rand{align-items:flex-start!important;margin:8px 0 30px}
 .findbox{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:6px}
-.findbox .find{margin:0;width:min(340px,82vw);font-size:18px;padding:14px 16px}
-.acts .playall{display:inline-flex;align-items:center;gap:10px;font-size:20px;padding:12px 24px 12px 18px;color:#fff;background:linear-gradient(#ff9a4d,#e2581a);border:1px solid #99360c;box-shadow:0 4px 0 #86300b}
+
 .acts .playall:disabled{opacity:.5}
-.acts .playall svg{width:24px;height:24px;fill:#fff}
 
 #player .now:has(#ashtray){display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
 #player .now #ashtray{grid-row:1/3;width:74px;margin:0;filter:drop-shadow(0 3px 5px #0005)}
@@ -283,7 +278,7 @@ main .mxy.wishes{margin:34px auto 30px}
 .djrow{display:flex;align-items:center;justify-content:center;gap:4px}
 @media(max-width:700px){
  #app:has(>.ledewrap){display:flex;flex-direction:column}
- #app>.landhead{order:1}#app>.rand{order:2;margin:4px 0 18px}#app>.hits{order:3}#app>.ledewrap{order:4}#app>.albumsec{order:5}#app>.wishes{order:6;align-self:center}
+ #app>.landhead{order:1}#app>.rand{order:2;margin:4px 0 18px}#app>.ledewrap{order:4}#app>.albumsec{order:5}#app>.wishes{order:6;align-self:center}
  .landhead{flex-direction:row}
  .djrow #ashtray{width:96px;margin:0 0 0 -8px}
  .rand .bigplay{font-size:24px;padding:14px 26px 14px 20px;gap:10px}
@@ -329,35 +324,38 @@ main .mxy.wishes{margin:34px auto 30px}
  #player:not(.full) #now{font-size:16px;padding:5px 7px!important;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
  body.playing{padding-bottom:250px}
 }
-/* phones: Winamp-style transport (dark metal, green LCD marquee, small bevel keys, EQ bars) */
-#player .mq,#player .viz{display:none}
+/* phones: the player is a vintage stereo receiver (brushed silver, walnut cheeks, glowing tuner dial, silver keys).
+   The dial (.mq) shows the song and artist, still. Desktop keeps the Walkman look above and never shows the dial. */
+#player .mq{display:none}
 @media(max-width:700px){
- #player .now{background:linear-gradient(#3b3c4a,#23242e)!important;border-top:1px solid #6d6f80!important;color:#00e000}
- #player .lcdinfo{color:#00a800!important;font:400 14px/1 VT323,monospace!important;letter-spacing:.08em!important;text-transform:uppercase}
+ #player .now{background:linear-gradient(180deg,#ffffff55,#ffffff00 40%,#00000014),repeating-linear-gradient(90deg,#d8dadb 0 1px,#c6c8ca 1px 2px,#e2e4e5 2px 3px,#cfd1d3 3px 4px)!important;border-top:1px solid #f4f5f6!important;border-left:12px solid #7b4423!important;border-right:12px solid #7b4423!important;border-image:linear-gradient(90deg,#5a2f16,#9a5a2e 40%,#6d3a1c) 1!important;box-shadow:inset 0 2px 0 #fff,inset 0 -2px 4px #0003;color:#2b2d30}
+ #player .lcdinfo{color:#3a3d41!important;font:700 11px/1 'Helvetica Neue',Arial,sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase;text-shadow:0 1px 0 #fff9}
  #player #now{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
- #player .mq{display:block;overflow:hidden;white-space:nowrap;background:#000;border:2px solid;border-color:#15151c #8a8ca0 #8a8ca0 #15151c;padding:5px 6px;font:400 22px/1 VT323,monospace;color:#00e000;text-shadow:0 0 4px #00e00088}
- #player .mq span{display:inline-block;padding-left:0;animation:mq 12s linear infinite}
- @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
- .calm #player .mq span{animation:none}
- #player .viz{display:flex;align-items:flex-end;gap:2px;height:22px;padding:2px 4px;background:#000;border:2px solid;border-color:#15151c #8a8ca0 #8a8ca0 #15151c}
- #player .viz i{flex:1;height:15%;background:linear-gradient(to top,#00c000,#d8e000 70%,#ff3a00);animation:viz .6s ease-in-out infinite alternate paused;clip-path:inset(0)}
- .merry #player .viz i{animation-play-state:running}
- @keyframes viz{0%{height:12%}35%{height:85%}60%{height:40%}100%{height:100%}}
- .calm #player .viz i{animation:none;height:30%}
- #player .ctl{display:flex!important;gap:3px!important;padding:4px!important;margin:0!important;background:#16161d!important;border-radius:2px!important;box-shadow:inset 0 1px 0 #000!important}
- #player .ctl button,#player #pause{flex:1;height:30px!important;min-height:30px!important;border-radius:1px!important;color:#1a1a22!important;background:linear-gradient(#e9e9ef,#a7a8b6 55%,#8b8c9c)!important;border:1px solid!important;border-color:#fff #4b4c5a #4b4c5a #fff!important;box-shadow:none!important;transition:none}
- #player .ctl button:active{background:linear-gradient(#8b8c9c,#b5b6c3)!important;border-color:#4b4c5a #fff #fff #4b4c5a!important;transform:none!important}
+ #player .mq{display:block;position:relative;overflow:hidden;white-space:normal;background:linear-gradient(#0a0c1d,#12163a 55%,#0a0c1d);border:2px solid;border-color:#55585c #f2f3f4 #f2f3f4 #55585c;border-radius:3px;color:#b9c6ff;font:500 17px/1.15 'Helvetica Neue',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 6px #7f6bff,0 0 2px #c9d2ff;padding:7px 9px 12px;box-shadow:inset 0 0 14px #5b4bff55}
+ #player .mq::before{content:"";position:absolute;left:6px;right:6px;bottom:4px;height:5px;background:repeating-linear-gradient(90deg,#8ea0ff 0 1px,transparent 1px 8px),repeating-linear-gradient(90deg,#c9d2ff 0 1px,transparent 1px 40px);opacity:.75;filter:drop-shadow(0 0 2px #7f6bff)}
+ #player .mq>span{display:block}
+ #player .mq .mqt{display:-webkit-box;font-weight:600;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ #player .mq .mqa{display:block;font-size:.78em;opacity:.85;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #player .ctl{display:flex!important;gap:5px!important;padding:0!important;margin:0!important;background:transparent!important;border-radius:2px!important;box-shadow:none!important}
+ #player .ctl button,#player #pause{flex:1;height:30px!important;min-height:30px!important;border-radius:3px!important;color:#2b2d30!important;background:linear-gradient(180deg,#fbfbfc,#d4d6d8 45%,#b7babd 55%,#d9dbdd)!important;border:1px solid #6f7377!important;box-shadow:0 2px 0 #55585c,0 3px 4px #0004,inset 0 1px 0 #fff!important;transition:none}
+ #player .ctl button:active{background:linear-gradient(180deg,#c3c6c9,#e0e2e4)!important;border-color:#4b4c5a #fff #fff #4b4c5a!important;box-shadow:0 0 0 #55585c,inset 0 2px 3px #0004!important;transform:translateY(2px)!important}
  #player .ctl button svg{width:15px!important;height:15px!important}
- #player.full .now #ashtray{background:radial-gradient(ellipse at 50% 80%,#2c2d38,#0d0d12 75%)!important;border-color:#6d6f80!important}
+ #player #pause svg{fill:#c4262e}
+ #player.full .now #ashtray{background:radial-gradient(ellipse at 50% 80%,#3b2416,#140b06 75%)!important;border:1px solid #6d3a1c!important}
+ /* small bar at the bottom: video left, dial + keys right */
  #player:not(.full) .now{justify-content:flex-start!important;align-items:stretch!important;gap:5px!important;overflow:hidden}
- #player:not(.full) .mq{font-size:20px;padding:4px 5px}
- #player:not(.full) .viz{flex:1 1 auto;height:auto!important;min-height:30px}
- #player:not(.full) .ctl button{height:36px!important;min-height:36px!important}
+ #player:not(.full) .lcdinfo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.06em!important;font-size:10px!important}
+ #player:not(.full) .mq{flex:1 1 auto;font-size:14px;letter-spacing:.01em;padding:6px 7px 11px}
+ #player:not(.full) .mq .mqt{-webkit-line-clamp:4}
+ #player:not(.full) .mq .mqa{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
  #player:not(.full) .ctl{margin-top:auto!important}
+ #player:not(.full) .ctl button,#player:not(.full) #pause{height:36px!important;min-height:36px!important}
+ /* full screen: ashtray slot left, label / dial / keys right */
  #player.full .now{display:grid!important;grid-template-columns:auto 1fr;column-gap:10px;row-gap:5px}
- #player.full .now>#ashtray{grid-row:1/5}
- #player.full .now>.lcdinfo,#player.full .now>.mq,#player.full .now>.viz,#player.full .now>.ctl{grid-column:2}
- #player.full .now>.lcdinfo{grid-row:1!important;margin:0!important}#player.full .now>.mq{grid-row:2!important}#player.full .now>.viz{grid-row:3!important;height:34px}#player.full .now>.ctl{grid-row:4!important;grid-column:2!important}#player.full .now>#ashtray{grid-row:1/5!important}
+ #player.full .now>#ashtray{grid-row:1/4!important}
+ #player.full .now>.lcdinfo{grid-column:2;grid-row:1!important;margin:0!important}
+ #player.full .now>.mq{grid-column:2;grid-row:2!important}
+ #player.full .now>.ctl{grid-column:2!important;grid-row:3!important}
 }
 /* photo viewer: left/right arrows, counter, swipe */
 .zoom .zstage{position:relative}
@@ -371,61 +369,19 @@ main .mxy.wishes{margin:34px auto 30px}
 .zoom:not(.multi) .zcount{display:none}
 .zoom .zbar .zarrow{position:static;transform:none;flex:0 0 auto}
 @media(max-width:700px){.zoom .zbar{justify-content:space-between;gap:8px}}
-/* phones: vintage stereo receiver (brushed silver face, walnut cheeks, glowing tuner dial, backlit VU meters, silver keys) */
-@media(max-width:700px){
- #player .now{background:linear-gradient(180deg,#ffffff55,#ffffff00 40%,#00000014),repeating-linear-gradient(90deg,#d8dadb 0 1px,#c6c8ca 1px 2px,#e2e4e5 2px 3px,#cfd1d3 3px 4px)!important;border-top:1px solid #f4f5f6!important;border-left:12px solid #7b4423!important;border-right:12px solid #7b4423!important;border-image:linear-gradient(90deg,#5a2f16,#9a5a2e 40%,#6d3a1c) 1!important;box-shadow:inset 0 2px 0 #fff,inset 0 -2px 4px #0003;color:#2b2d30}
- #player .lcdinfo{color:#3a3d41!important;font:700 11px/1 'Helvetica Neue',Arial,sans-serif!important;letter-spacing:.16em!important;text-transform:uppercase;text-shadow:0 1px 0 #fff9}
- #player .mq{position:relative;background:linear-gradient(#0a0c1d,#12163a 55%,#0a0c1d)!important;border:2px solid!important;border-color:#55585c #f2f3f4 #f2f3f4 #55585c!important;border-radius:3px;color:#b9c6ff!important;font:500 17px/1 'Helvetica Neue',Arial,sans-serif!important;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 0 6px #7f6bff,0 0 2px #c9d2ff!important;padding:7px 8px 13px!important;box-shadow:inset 0 0 14px #5b4bff55}
- #player .mq::before{content:"";position:absolute;left:6px;right:6px;bottom:4px;height:5px;background:repeating-linear-gradient(90deg,#8ea0ff 0 1px,transparent 1px 8px),repeating-linear-gradient(90deg,#c9d2ff 0 1px,transparent 1px 40px);opacity:.75;filter:drop-shadow(0 0 2px #7f6bff)}
- #player .mq::after{content:"";position:absolute;top:2px;bottom:2px;width:2px;left:20%;background:#ff3b2f;box-shadow:0 0 6px #ff3b2f;animation:dial 14s ease-in-out infinite alternate paused}
- .merry #player .mq::after{animation-play-state:running}
- @keyframes dial{from{left:8%}to{left:90%}}
- .calm #player .mq::after{animation:none}
- #player .viz{display:flex!important;gap:6px!important;align-items:stretch;background:transparent!important;border:0!important;padding:0!important}
- #player .viz i{position:relative;flex:1;height:auto!important;min-height:30px;border-radius:3px;background:radial-gradient(ellipse at 50% 120%,#c7b8ff,#7b62ff 45%,#3b2a9e 80%)!important;border:2px solid;border-color:#55585c #f2f3f4 #f2f3f4 #55585c;box-shadow:inset 0 0 10px #2a1a8a,0 0 8px #7b62ff66;overflow:hidden;clip-path:none!important;animation:none!important}
- #player .viz i:nth-child(n+3){display:none}
- #player .viz i::before{content:"";position:absolute;left:12%;right:12%;top:18%;height:70%;border-radius:50% 50% 0 0/100% 100% 0 0;border-top:1.5px solid #20145acc;background:linear-gradient(90deg,transparent 78%,#e2342a 78% 100%) top/100% 1.5px no-repeat}
- #player .viz i::after{content:"";position:absolute;left:50%;bottom:-6%;width:1.5px;height:88%;background:#111;transform-origin:50% 100%;transform:rotate(-42deg);animation:vu .5s ease-in-out infinite alternate paused}
- #player .viz i:nth-child(2)::after{animation-duration:.43s;animation-delay:-.2s}
- .merry #player .viz i::after{animation-play-state:running}
- @keyframes vu{0%{transform:rotate(-40deg)}30%{transform:rotate(8deg)}55%{transform:rotate(-14deg)}80%{transform:rotate(22deg)}100%{transform:rotate(-4deg)}}
- .calm #player .viz i::after{animation:none;transform:rotate(-20deg)}
- #player .ctl{background:transparent!important;box-shadow:none!important;padding:0!important;gap:5px!important}
- #player .ctl button,#player #pause{border-radius:3px!important;color:#2b2d30!important;background:linear-gradient(180deg,#fbfbfc,#d4d6d8 45%,#b7babd 55%,#d9dbdd)!important;border:1px solid #6f7377!important;box-shadow:0 2px 0 #55585c,0 3px 4px #0004,inset 0 1px 0 #fff!important}
- #player .ctl button:active{background:linear-gradient(180deg,#c3c6c9,#e0e2e4)!important;box-shadow:0 0 0 #55585c,inset 0 2px 3px #0004!important;transform:translateY(2px)!important}
- #player #pause svg{fill:#c4262e}
- #player.full .now #ashtray{background:radial-gradient(ellipse at 50% 80%,#3b2416,#140b06 75%)!important;border:1px solid #6d3a1c!important}
- #player:not(.full) .viz{min-height:34px}
-}
-@media(max-width:700px){#player:not(.full) .lcdinfo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.06em!important;font-size:10px!important}}
-/* Press Play + Play the whole album: receiver faceplate with a knurled silver knob and pilot lamp */
-.rand .bigplay,.playall{position:relative;display:inline-flex;align-items:center;gap:16px;padding:12px 30px 12px 14px;border-radius:6px;color:#26282b;
- background:linear-gradient(180deg,#ffffff66,#ffffff00 45%,#0000001a),repeating-linear-gradient(90deg,#dcdedf 0 1px,#c8cacc 1px 2px,#e4e6e7 2px 3px,#d1d3d5 3px 4px);
- border:0;border-left:14px solid #7b4423;border-right:14px solid #7b4423;border-image:linear-gradient(90deg,#5a2f16,#9a5a2e 45%,#6d3a1c) 1;
- box-shadow:0 1px 0 #fff inset,0 -2px 4px #0003 inset,0 8px 20px #0008,0 3px 0 #3b2414;transition:transform .06s,box-shadow .06s}
-.rand .bigplay svg,.playall svg{flex:0 0 auto;width:54px;height:54px;padding:15px 13px 15px 17px;box-sizing:border-box;border-radius:50%;fill:#2b2d30;
- background:radial-gradient(circle at 50% 50%,#f4f5f6 0 38%,transparent 39%),repeating-conic-gradient(#e9ebec 0 4deg,#9da1a5 4deg 8deg),#c9ccce;
- box-shadow:0 0 0 2px #6f7377,0 3px 6px #0007,inset 0 1px 1px #fff}
-.rand .bigplay span,.playall>span{font:700 22px/1.1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#2b2d30;text-shadow:0 1px 0 #fffa}
-.playall>span{letter-spacing:.08em;font-size:18px}
-.playall small{font:500 12px 'Helvetica Neue',Arial,sans-serif;letter-spacing:.06em;text-transform:none;color:#4a4d51;opacity:1}
-.rand .bigplay::after,.playall::after{content:"";position:absolute;right:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#7a2a12;box-shadow:inset 0 1px 2px #0008}
-.merry .rand .bigplay::after,.merry .playall::after{background:#ffb347;box-shadow:0 0 8px #ffb347,0 0 2px #fff}
+/* "Play the whole album": shared bits the pine board below builds on */
+.playall{position:relative;display:inline-flex;align-items:center;gap:16px;transition:transform .06s,box-shadow .06s}
+.acts .playall{gap:10px;font-size:20px}
+.playall svg{flex:0 0 auto;box-sizing:border-box;border-radius:50%}
+.playall small{letter-spacing:.06em;text-transform:none;opacity:1}
+.cdrow .acts .playall,.playall{justify-content:flex-start!important;text-align:left}
+.playall>span{align-items:flex-start!important;text-align:left}
 .rand .bigplay:hover svg,.playall:hover svg{filter:brightness(1.06)}
-.rand .bigplay:active,.playall:active{transform:translateY(2px);box-shadow:0 1px 0 #fff inset,0 -2px 4px #0003 inset,0 4px 10px #0007,0 1px 0 #3b2414}
-.rand .bigplay:active svg,.playall:active svg{transform:rotate(18deg)}
 .rand .bigplay:focus-visible,.playall:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-@media(max-width:700px){.rand .bigplay{padding:10px 26px 10px 10px;gap:12px}.rand .bigplay span{font-size:19px}.rand .bigplay svg{width:48px;height:48px;padding:13px 11px 13px 15px}}
-.rand .bigplay span{white-space:nowrap}@media(max-width:700px){.rand .bigplay span{letter-spacing:.1em;font-size:18px}.djrow #ashtray{width:84px}}
-.tvscreen .tvplay{background:radial-gradient(circle,#f4f5f6 0 38%,transparent 39%),repeating-conic-gradient(#e9ebec 0 4deg,#9da1a5 4deg 8deg),#c9ccce;box-shadow:0 0 0 2px #6f7377,0 4px 0 #3b3d40,0 8px 18px #000a,inset 0 1px 1px #fff}.tvscreen .tvplay svg{fill:#2b2d30;width:24px;height:24px;margin-left:3px}
 /* album pages: Charley's "Merry Wishes" handwriting is the header */
 .home{display:inline-block;line-height:0}
 .homewish{display:block;width:min(360px,74vw);height:auto;filter:drop-shadow(0 2px 4px #0007)}
 .home:hover .homewish{filter:drop-shadow(0 0 8px #e9c46a66) drop-shadow(0 2px 4px #0007)}
-/* album play button: beat the older orange rules */
-.cdrow .acts .playall,.playall{background:linear-gradient(180deg,#ffffff66,#ffffff00 45%,#0000001a),repeating-linear-gradient(90deg,#dcdedf 0 1px,#c8cacc 1px 2px,#e4e6e7 2px 3px,#d1d3d5 3px 4px)!important;color:#26282b!important;border-left:14px solid #7b4423!important;border-right:14px solid #7b4423!important;border-top:0!important;border-bottom:0!important;border-image:linear-gradient(90deg,#5a2f16,#9a5a2e 45%,#6d3a1c) 1!important;padding:10px 30px 10px 12px!important;justify-content:flex-start!important;text-align:left}
-.playall>span{align-items:flex-start!important;text-align:left;font-size:17px;letter-spacing:.06em}
-.playall svg{width:50px!important;height:50px!important;padding:14px 12px 14px 16px!important;fill:#2b2d30!important}
 /* phones: shorter intro so the music comes sooner (same words, smaller type) */
 @media(max-width:700px){
  .ledewrap{margin-bottom:22px}
@@ -456,24 +412,8 @@ main .mxy.wishes{margin:34px auto 30px}
 .playall:hover{transform:rotate(0)}
 .playall:active{transform:translateY(2px)}
 /* TV play: cream disc, red triangle, ink ring */
-.tvscreen .tvplay{background:#f6eedd!important;box-shadow:0 0 0 3px #1b1410,0 6px 14px #000a!important}
-.tvscreen .tvplay svg{fill:#c4262e!important}
-/* player: no moving needles; title and artist sit still */
-@media(max-width:700px){
- #player .viz{display:none!important}
- #player .mq::after{display:none}
- #player .mq{white-space:normal!important;padding:7px 9px 12px!important;line-height:1.15!important}
- #player .mq>span{display:block;animation:none!important;transform:none!important}
- #player .mq .mqt{display:block;font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
- #player .mq .mqa{display:block;font-size:.78em;opacity:.85;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- #player.full .now>.ctl{grid-row:3!important}
- #player.full .now>#ashtray{grid-row:1/4!important}
- #player:not(.full) .mq{flex:1 1 auto;font-size:16px!important}
- #player:not(.full) .mq .mqt{-webkit-line-clamp:3}
-}
-@media(max-width:700px){#player .mq span,#player .mq b{animation:none!important;transform:none!important;padding-left:0!important}}
-@media(max-width:700px){#player:not(.full) .mq{font-size:15px!important;letter-spacing:.03em!important}#player:not(.full) .mq .mqt{-webkit-line-clamp:4}#player:not(.full) .mq .mqa{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
-@media(max-width:700px){#player:not(.full) .now .mq{font-size:14px!important;letter-spacing:.01em!important;padding:6px 7px 11px!important}}
+.tvscreen .tvplay{background:#f6eedd;box-shadow:0 0 0 3px #1b1410,0 6px 14px #000a}
+.tvscreen .tvplay svg{fill:#c4262e;width:24px;height:24px;margin-left:3px}
 /* visitor counter, very bottom: a little glowing dial in the receiver style */
 #visits{margin:26px auto 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
 #visits .vlabel{font:600 22px/1 Caveat,cursive;color:var(--gold)}
