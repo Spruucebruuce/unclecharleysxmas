@@ -478,3 +478,4 @@ main .mxy.wishes{margin:34px auto 30px}
 #visits{margin:26px auto 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
 #visits .vlabel{font:600 22px/1 Caveat,cursive;color:var(--gold)}
 #visits .vcount{display:inline-block;min-width:4ch;padding:6px 14px;border-radius:4px;background:linear-gradient(#0a0c1d,#12163a 55%,#0a0c1d);border:2px solid;border-color:#55585c #f2f3f4 #f2f3f4 #55585c;color:#b9c6ff;font:600 22px/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.12em;text-shadow:0 0 6px #7f6bff,0 0 2px #c9d2ff;box-shadow:inset 0 0 14px #5b4bff55}
+#player .spline a{white-space:nowrap}
