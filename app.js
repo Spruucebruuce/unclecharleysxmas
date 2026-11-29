@@ -4,7 +4,8 @@ const y=a=>+(a.year||9999);window.ALBUMS.sort((p,q)=>y(p)-y(q)||p.album-q.album|
 const ALL=window.ALBUMS,A=ALL.filter(a=>!a.collection),VALS=ALL.filter(a=>a.collection==='valentine'),app=document.getElementById('app'),P=document.getElementById('player');
 const slugify=t=>t.toLowerCase().replace(/[\u2019']/g,'').replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function slug(a){if(!a)return'';const ss=ALL.filter(x=>x.album===a.album),k=ss.indexOf(a),base=slugify(a.albumTitle||('Christmas '+a.year));return ss.length<2||k<1?base:base+(ss.length===2?'-back':'-disc-'+(k+1))}
-function byHash(){const h=decodeURIComponent(location.hash.slice(1));return h?ALL.find(x=>x.id===h||slug(x)===h):undefined}
+function dec(x){try{return decodeURIComponent(x)}catch(e){return x}}
+function byHash(){const h=dec(location.hash.slice(1));return h?ALL.find(x=>x.id===h||slug(x)===h):undefined}
 const LOCAL=window.CD_AUDIO===true,can=t=>LOCAL||t.yt;let cdp=null,cdMode=false;
 let yt=null,ready=false,cur=null,skips=0,timer=0;
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
@@ -275,7 +276,7 @@ const pz=document.getElementById('pause');pz.onclick=()=>{if(!cur)return;if(cdMo
 document.getElementById('next').onclick=()=>step(1);document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('close').onclick=()=>{mix=null;clearTimeout(timer);stopCd();if(ready)yt.stopVideo();cur=null;cheer(false);P.hidden=true;document.body.classList.remove('playing');mark()};
 function paint(a){const T=window.THEMES||{},t=(a&&T[a.album])||T.home||T[1];for(const k in t)document.documentElement.style.setProperty('--'+k,t[k])}
-function route(){setTimeout(visit,50);const a=byHash();if(a&&decodeURIComponent(location.hash.slice(1))!==slug(a)){location.replace('#'+slug(a));return}document.querySelector('header').hidden=!a;paint(a);a?page(a):location.hash==='#valentine'?(VALS.length?location.replace('#'+slug(VALS[0])):valentine()):home();show();if(cdMode)track();if(kept){kept=false;if(!calm.matches)document.querySelector('.flipper')?.classList.add('in');document.querySelector(`[data-side="${byHash()?.id}"]`)?.focus({preventScroll:true})}else scrollTo(0,0)}
+function route(){setTimeout(visit,50);const a=byHash();if(a&&dec(location.hash.slice(1))!==slug(a)){location.replace('#'+slug(a));return}document.querySelector('header').hidden=!a;paint(a);a?page(a):location.hash==='#valentine'?(VALS.length?location.replace('#'+slug(VALS[0])):valentine()):home();show();if(cdMode)track();if(kept){kept=false;if(!calm.matches)document.querySelector('.flipper')?.classList.add('in');document.querySelector(`[data-side="${byHash()?.id}"]`)?.focus({preventScroll:true})}else scrollTo(0,0)}
 if(LOCAL)document.getElementById('foot').textContent="Private copy. Play CD plays Charley's disc exactly as burned. Tap a song to jump to it on the disc.";
 const M=document.getElementById('memory'),F=document.getElementById('memform'),note=document.getElementById('memnote'),URL_=window.MESSAGE_URL;
 M.hidden=!URL_&&!LOCAL;
