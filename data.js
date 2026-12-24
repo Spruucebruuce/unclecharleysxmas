@@ -6,7 +6,7 @@ window.INTRO = [
 ];
 window.GOAT = "unclecharley"; // GoatCounter site code; empty = no counting
 // One color set per album; gold and lights stay the same everywhere.
-window.THEMES = {"home": {"pine": "#12352b", "pine2": "#1b4538", "deep": "#0b211b", "mat": "#0d2a22", "berry": "#b3263a"}, "1": {"pine": "#16264b", "pine2": "#1d3263", "deep": "#0e182f", "mat": "#101c37", "berry": "#b3263a"}, "2": {"pine": "#491318", "pine2": "#611a20", "deep": "#2c0c0e", "mat": "#340e11", "berry": "#b0521c"}, "3": {"pine": "#433514", "pine2": "#5b481a", "deep": "#281f0b", "mat": "#2f250e", "berry": "#b3263a"}, "4": {"pine": "#3f183c", "pine2": "#552051", "deep": "#250e23", "mat": "#2c112a", "berry": "#c2185b"}, "5": {"pine": "#62320e", "pine2": "#7d4012", "deep": "#3e2009", "mat": "#47250a", "berry": "#e8a33a"}, "6": {"pine": "#323715", "pine2": "#464e1d", "deep": "#1b1e0b", "mat": "#21250e", "berry": "#c8502a"}, "100": {"pine": "#701a3f", "pine2": "#88204d", "deep": "#53132f", "mat": "#5b1533", "berry": "#ffb3c8"}, "7": {"pine": "#12383f", "pine2": "#194d57", "deep": "#0a1f24", "mat": "#0d262b", "berry": "#d0452c"}};
+window.THEMES = {"home": {"pine": "#12352b", "pine2": "#1b4538", "deep": "#0b211b", "mat": "#0d2a22", "berry": "#b3263a"}, "1": {"pine": "#16264b", "pine2": "#1d3263", "deep": "#0e182f", "mat": "#101c37", "berry": "#b3263a"}, "2": {"pine": "#491318", "pine2": "#611a20", "deep": "#2c0c0e", "mat": "#340e11", "berry": "#b0521c"}, "3": {"pine": "#433514", "pine2": "#5b481a", "deep": "#281f0b", "mat": "#2f250e", "berry": "#b3263a"}, "4": {"pine": "#3f183c", "pine2": "#552051", "deep": "#250e23", "mat": "#2c112a", "berry": "#c2185b"}, "5": {"pine": "#62320e", "pine2": "#7d4012", "deep": "#3e2009", "mat": "#47250a", "berry": "#e8a33a"}, "6": {"pine": "#323715", "pine2": "#464e1d", "deep": "#1b1e0b", "mat": "#21250e", "berry": "#c8502a"}, "100": {"pine": "#701a3f", "pine2": "#88204d", "deep": "#53132f", "mat": "#5b1533", "berry": "#ffb3c8"}, "7": {"pine": "#12383f", "pine2": "#194d57", "deep": "#0a1f24", "mat": "#0d262b", "berry": "#d0452c"}, "8": {"pine": "#1f4f73", "pine2": "#2a6690", "deep": "#12324a", "mat": "#163b57", "berry": "#c62f38"}};
 window.MESSAGE_URL = "https://script.google.com/macros/s/AKfycby0cuN7WvfB-zAb_heNeDB3S11SzXD1eVvmgOvYWggtxFU6bMBSrAdg40SmNCCyKnVf/exec"; // Apps Script web app address
 window.ALBUMS = [
  {
@@ -1487,885 +1487,1127 @@ window.ALBUMS = [
    }
   ]
  },
-{
- "album": 6,
- "cover": "A06.webp",
- "sleeve": "",
- "artOk": true,
- "albumTitle": "South by Southwest",
- "year": "2007",
- "spotify": "https://open.spotify.com/playlist/6wSjZB1VG0qy7QMuHCmiaG",
- "youtube": "https://www.youtube.com/playlist?list=PLJo1K0VL_Lso",
- "photo": "",
- "id": "A06-CD1",
- "disc": 1,
- "title": "South by Southwest, Front",
- "tracks": [
-  {
-   "n": 1,
-   "title": "When Dixie Stars Are Playing Peek-a-Boo",
-   "artist": "Leon Redbone",
-   "sec": 190,
-   "yt": "nuUdhDwh_m8",
-   "frames": 14214
-  },
-  {
-   "n": 2,
-   "title": "Lazybones",
-   "artist": "Hoagy Carmichael",
-   "sec": 189,
-   "yt": "ewuCgzAG85c",
-   "frames": 14140
-  },
-  {
-   "n": 3,
-   "title": "Riffin' at the Bar-B-Q",
-   "artist": "Nat King Cole",
-   "sec": 129,
-   "yt": "9qzzFajturs",
-   "frames": 9682
-  },
-  {
-   "n": 4,
-   "title": "How Far to the Horizon?",
-   "artist": "Jesse Winchester",
-   "sec": 142,
-   "yt": "UmYYbyzcYbw",
-   "frames": 10619
-  },
-  {
-   "n": 5,
-   "title": "I Can't Dance (I've Got Ants in My Pants)",
-   "artist": "Roy Newman",
-   "sec": 180,
-   "yt": "_hEgzWrrp7g",
-   "frames": 13482
-  },
-  {
-   "n": 6,
-   "title": "This Ol' Cowboy",
-   "artist": "Asleep at the Wheel",
-   "sec": 324,
-   "yt": "f1ddezsfv2g",
-   "frames": 24293
-  },
-  {
-   "n": 7,
-   "title": "Manger 6",
-   "artist": "Bob Rivers",
-   "sec": 51,
-   "yt": "8Hbwq2IUams",
-   "frames": 3806
-  },
-  {
-   "n": 8,
-   "title": "Christmas Wish",
-   "artist": "NRBQ",
-   "sec": 177,
-   "yt": "iBct8i71d40",
-   "frames": 13256
-  },
-  {
-   "n": 9,
-   "title": "How Come My Dog Don't Bark When You Come 'Round",
-   "artist": "Dr. John",
-   "sec": 256,
-   "yt": "z0U_UxoFPOQ",
-   "frames": 19191
-  },
-  {
-   "n": 10,
-   "title": "Minglewood Blues",
-   "artist": "John Sebastian and the J Band with Geoff Muldaur",
-   "sec": 232,
-   "yt": "D_nQS3XurlE",
-   "frames": 17373
-  },
-  {
-   "n": 11,
-   "title": "The Ragpicker's Dream",
-   "artist": "Mark Knopfler",
-   "sec": 267,
-   "yt": "TWJjRGZUDOQ",
-   "frames": 20006
-  },
-  {
-   "n": 12,
-   "title": "Joy",
-   "artist": "Harry Nilsson",
-   "sec": 231,
-   "yt": "d6dNOtt0oEg",
-   "frames": 17303
-  },
-  {
-   "n": 13,
-   "title": "Blowin' Like a Bandit",
-   "artist": "Guy Clark",
-   "sec": 166,
-   "yt": "dV-2YI3L9q0",
-   "frames": 12455
-  },
-  {
-   "n": 14,
-   "title": "The Magical Kingdom of Claus",
-   "artist": "Bob Rivers",
-   "sec": 359,
-   "yt": "-PmzzmphyXY",
-   "frames": 26937
-  },
-  {
-   "n": 15,
-   "title": "If I Only Had a Brain (Take 6)",
-   "artist": "Uncle Charley",
-   "sec": 129,
-   "yt": "",
-   "frames": 9689
-  },
-  {
-   "n": 16,
-   "title": "Feliz Navidad",
-   "artist": "Asleep at the Wheel featuring Tish Hinojosa and Ray Benson",
-   "sec": 247,
-   "yt": "tBzH-J0x95s",
-   "frames": 18529
-  },
-  {
-   "n": 17,
-   "title": "Hold On",
-   "artist": "J.J. Cale",
-   "sec": 119,
-   "yt": "My1_VxhMUl4",
-   "frames": 8940
-  }
- ]
-},
-{
- "album": 6,
- "cover": "A06.webp",
- "sleeve": "",
- "artOk": true,
- "albumTitle": "South by Southwest",
- "year": "2007",
- "spotify": "https://open.spotify.com/playlist/6wSjZB1VG0qy7QMuHCmiaG",
- "youtube": "https://www.youtube.com/playlist?list=PLJo1K0VL_Lso",
- "photo": "",
- "id": "A06-CD2",
- "disc": 2,
- "title": "South by Southwest, Back",
- "tracks": [
-  {
-   "n": 1,
-   "title": "At the Chocolate Bon Bon Ball",
-   "artist": "Leon Redbone",
-   "sec": 163,
-   "yt": "GiXRh748vGI",
-   "frames": 12262
-  },
-  {
-   "n": 2,
-   "title": "That Blue Eyed Baby From Memphis",
-   "artist": "Don Redman",
-   "sec": 176,
-   "yt": "MhYViH9LSmc",
-   "frames": 13227
-  },
-  {
-   "n": 3,
-   "title": "Pork Chops",
-   "artist": "The Dorsets",
-   "sec": 195,
-   "yt": "rWcL2uTzp68",
-   "frames": 14620
-  },
-  {
-   "n": 4,
-   "title": "Talk Memphis",
-   "artist": "Toni Price",
-   "sec": 230,
-   "yt": "itXdnIIlHsw",
-   "frames": 17227
-  },
-  {
-   "n": 5,
-   "title": "I Still Write Your Name in the Snow",
-   "artist": "Chet Atkins",
-   "sec": 185,
-   "yt": "sRQQE8720zY",
-   "frames": 13850
-  },
-  {
-   "n": 6,
-   "title": "How Long Do I Have to Wait for You? (radio edit)",
-   "artist": "Sharon Jones & the Dap-Kings",
-   "sec": 190,
-   "yt": "",
-   "frames": 14217
-  },
-  {
-   "n": 7,
-   "title": "Mercy Mercy Me (The Ecology)",
-   "artist": "Ottmar Liebert & Luna Negra",
-   "sec": 252,
-   "yt": "OaIDcloHSXc",
-   "frames": 18880
-  },
-  {
-   "n": 8,
-   "title": "Fish and Whistle",
-   "artist": "John Prine",
-   "sec": 199,
-   "yt": "QYxlxYSCvFg",
-   "frames": 14903
-  },
-  {
-   "n": 9,
-   "title": "Alligator Wine",
-   "artist": "Screamin' Jay Hawkins",
-   "sec": 227,
-   "yt": "l_mMPB4Bgig",
-   "frames": 17000
-  },
-  {
-   "n": 10,
-   "title": "I Remember You",
-   "artist": "Slim Whitman",
-   "sec": 128,
-   "yt": "UXYMAWn1YKs",
-   "frames": 9580
-  },
-  {
-   "n": 11,
-   "title": "Ain't No Grave",
-   "artist": "Crooked Still",
-   "sec": 208,
-   "yt": "py_mHp1g0Bo",
-   "frames": 15563
-  },
-  {
-   "n": 12,
-   "title": "Banjo Players in Heaven",
-   "artist": "Austin Lounge Lizards",
-   "sec": 158,
-   "yt": "QXeotccjEHc",
-   "frames": 11869
-  },
-  {
-   "n": 13,
-   "title": "Chill Out (Things Gonna Change)",
-   "artist": "John Lee Hooker",
-   "sec": 294,
-   "yt": "E5u-_-3_DM4",
-   "frames": 22079
-  },
-  {
-   "n": 14,
-   "title": "Meet Me in Memphis",
-   "artist": "Jimmy Buffett",
-   "sec": 296,
-   "yt": "vB01Cz3rATo",
-   "frames": 22215
-  },
-  {
-   "n": 15,
-   "title": "Save the Bones for Henry Jones",
-   "artist": "Nat King Cole",
-   "sec": 167,
-   "yt": "d4gGbEEokzc",
-   "frames": 12558
-  },
-  {
-   "n": 16,
-   "title": "At the Christmas Ball",
-   "artist": "Geoff Muldaur",
-   "sec": 203,
-   "yt": "lBnwj5AJLu0",
-   "frames": 15190
-  },
-  {
-   "n": 17,
-   "title": "Between the Devil and the Deep Blue Sea",
-   "artist": "George Harrison",
-   "sec": 155,
-   "yt": "33IN05TTJqI",
-   "frames": 11615
-  }
- ]
-},
-{
- "album": 7,
- "cover": "A07.webp",
- "sleeve": "A07-sleeve.webp",
- "artOk": true,
- "albumTitle": "",
- "year": "2006",
- "spotify": "https://open.spotify.com/playlist/4TzNGnZiEf3n5KhN20okKC",
- "youtube": "https://www.youtube.com/playlist?list=PLZJzTUweBE-I",
- "photo": "",
- "id": "A07-CD1",
- "disc": 1,
- "title": "Christmas 2006, Disc 1",
- "tracks": [
-  {
-   "n": 1,
-   "title": "Winterwhite",
-   "artist": "The Nitty Gritty Dirt Band",
-   "sec": 83,
-   "yt": "r79QI_cyZk8",
-   "frames": 6214
-  },
-  {
-   "n": 2,
-   "title": "Raleigh-Durham Reel",
-   "artist": "The Nitty Gritty Dirt Band",
-   "sec": 131,
-   "yt": "DDoUWOtV-Fo",
-   "frames": 9839
-  },
-  {
-   "n": 3,
-   "title": "Barnyard Dance",
-   "artist": "Steve Goodman",
-   "sec": 154,
-   "yt": "",
-   "frames": 11542
-  },
-  {
-   "n": 4,
-   "title": "Sliding Down",
-   "artist": "Edgar Meyer with Béla Fleck and Mike Marshall",
-   "sec": 283,
-   "yt": "3ee4ZnZaEi4",
-   "frames": 21239
-  },
-  {
-   "n": 5,
-   "title": "It’s a Beautiful Life",
-   "artist": "Jerry Douglas",
-   "sec": 237,
-   "yt": "buUnzTXuHow",
-   "frames": 17749
-  },
-  {
-   "n": 6,
-   "title": "Rain on Oliviatown",
-   "artist": "Jerry Douglas",
-   "sec": 128,
-   "yt": "WY7Isio2Sf8",
-   "frames": 9602
-  },
-  {
-   "n": 7,
-   "title": "Santa Baby",
-   "artist": "Eartha Kitt",
-   "sec": 207,
-   "yt": "ayd9AOwZJvg",
-   "frames": 15523
-  },
-  {
-   "n": 8,
-   "title": "I Miss Everyone",
-   "artist": "John Gorka",
-   "sec": 256,
-   "yt": "GPFraQZkI-A",
-   "frames": 19222
-  },
-  {
-   "n": 9,
-   "title": "Whispering Grass",
-   "artist": "Sandy Denny",
-   "sec": 242,
-   "yt": "pBgixw5o4ZY",
-   "frames": 18128
-  },
-  {
-   "n": 10,
-   "title": "That Old Christmas Moon",
-   "artist": "Leon Redbone",
-   "sec": 221,
-   "yt": "",
-   "frames": 16568
-  },
-  {
-   "n": 11,
-   "title": "Daddy Was A Sailor",
-   "artist": "The Nitty Gritty Dirt Band",
-   "sec": 176,
-   "yt": "RZoJIOK_PnE",
-   "frames": 13228
-  },
-  {
-   "n": 12,
-   "title": "Ukulele Lady",
-   "artist": "Arlo Guthrie",
-   "sec": 206,
-   "yt": "5qo8G7oCVgY",
-   "frames": 15453
-  },
-  {
-   "n": 13,
-   "title": "Talk Backwards",
-   "artist": "Steve Goodman",
-   "sec": 154,
-   "yt": "eew457owkzo",
-   "frames": 11531
-  },
-  {
-   "n": 14,
-   "title": "Memphis Women",
-   "artist": "Bastard Sons of Johnny Cash",
-   "sec": 305,
-   "yt": "_QAyKIm0Dag",
-   "frames": 22883
-  },
-  {
-   "n": 15,
-   "title": "Hillbillies in a Haunted House",
-   "artist": "Austin Lounge Lizards",
-   "sec": 278,
-   "yt": "XqtVktSTRp8",
-   "frames": 20821
-  },
-  {
-   "n": 16,
-   "title": "Talk Memphis",
-   "artist": "Jesse Winchester",
-   "sec": 198,
-   "yt": "GD9aWhgb714",
-   "frames": 14826
-  },
-  {
-   "n": 17,
-   "title": "Sleep Walk",
-   "artist": "Santo & Johnny",
-   "sec": 140,
-   "yt": "",
-   "frames": 10480
-  },
-  {
-   "n": 18,
-   "title": "Lemon Chimes",
-   "artist": "The Dillards",
-   "sec": 201,
-   "yt": "MiFTnag-YmA",
-   "frames": 15094
-  }
- ]
-},
-{
- "album": 7,
- "cover": "A07.webp",
- "sleeve": "",
- "artOk": true,
- "albumTitle": "",
- "year": "2006",
- "spotify": "https://open.spotify.com/playlist/4TzNGnZiEf3n5KhN20okKC",
- "youtube": "https://www.youtube.com/playlist?list=PLZJzTUweBE-I",
- "photo": "",
- "id": "A07-CD2",
- "disc": 2,
- "title": "Christmas 2006, Disc 2",
- "tracks": [
-  {
-   "n": 1,
-   "title": "Chim-Chim-Cher-ee",
-   "artist": "The Seldom Scene",
-   "sec": 85,
-   "yt": "SMToHW9M57E",
-   "frames": 6363
-  },
-  {
-   "n": 2,
-   "title": "Out of the Snow",
-   "artist": "The Amazing Rhythm Aces",
-   "sec": 222,
-   "yt": "TaJfo7gncvA",
-   "frames": 16617
-  },
-  {
-   "n": 3,
-   "title": "Chicken Cordon Blues",
-   "artist": "Steve Goodman",
-   "sec": 182,
-   "yt": "",
-   "frames": 13663
-  },
-  {
-   "n": 4,
-   "title": "Saint Genevieve",
-   "artist": "Alison Brown",
-   "sec": 244,
-   "yt": "yKBHZsizBCQ",
-   "frames": 18337
-  },
-  {
-   "n": 5,
-   "title": "Forty Years Old and I'm Livin' in My Mom's Garage",
-   "artist": "Austin Lounge Lizards",
-   "sec": 205,
-   "yt": "JYAtjl-dmMk",
-   "frames": 15387
-  },
-  {
-   "n": 6,
-   "title": "Mississippi Serenade",
-   "artist": "Greg Brown",
-   "sec": 223,
-   "yt": "jIpZqS2gviw",
-   "frames": 16704
-  },
-  {
-   "n": 7,
-   "title": "Light of the Stable",
-   "artist": "Emmylou Harris",
-   "sec": 153,
-   "yt": "yw0IFPs1Umw",
-   "frames": 11483
-  },
-  {
-   "n": 8,
-   "title": "Single Saddle",
-   "artist": "The Dillards",
-   "sec": 80,
-   "yt": "WaonCm9navk",
-   "frames": 6014
-  },
-  {
-   "n": 9,
-   "title": "I Will Walk With You",
-   "artist": "John Fogerty",
-   "sec": 185,
-   "yt": "eCn4SbU7k0g",
-   "frames": 13841
-  },
-  {
-   "n": 10,
-   "title": "Resign Yourself to Me",
-   "artist": "The Nitty Gritty Dirt Band",
-   "sec": 170,
-   "yt": "1DHgRUhpHqg",
-   "frames": 12740
-  },
-  {
-   "n": 11,
-   "title": "Nothin' for Christmas",
-   "artist": "Eartha Kitt",
-   "sec": 158,
-   "yt": "",
-   "frames": 11862
-  },
-  {
-   "n": 12,
-   "title": "Yellow Snow! Yellow Snow! Yellow Snow!",
-   "artist": "Bob Rivers",
-   "sec": 152,
-   "yt": "Zw1p1am8D84",
-   "frames": 11392
-  },
-  {
-   "n": 13,
-   "title": "Find Out in Time",
-   "artist": "Poco",
-   "sec": 201,
-   "yt": "dN_IGbvXIEQ",
-   "frames": 15077
-  },
-  {
-   "n": 14,
-   "title": "Buffalo Nickel",
-   "artist": "Béla Fleck",
-   "sec": 281,
-   "yt": "pcU2NjizOVU",
-   "frames": 21043
-  },
-  {
-   "n": 15,
-   "title": "Rio Grande",
-   "artist": "Dave Alvin",
-   "sec": 266,
-   "yt": "YrWWHWTXU5U",
-   "frames": 19932
-  }
- ]
-},
-{
- "album": 7,
- "cover": "A07.webp",
- "sleeve": "",
- "artOk": true,
- "albumTitle": "",
- "year": "2006",
- "spotify": "https://open.spotify.com/playlist/4TzNGnZiEf3n5KhN20okKC",
- "youtube": "https://www.youtube.com/playlist?list=PLZJzTUweBE-I",
- "photo": "",
- "id": "A07-CD3",
- "disc": 3,
- "title": "Christmas 2006, Disc 3",
- "tracks": [
-  {
-   "n": 1,
-   "title": "Dark Eyes",
-   "artist": "Judy Collins",
-   "sec": 268,
-   "yt": "N5WIdaDTvE4",
-   "frames": 20065
-  },
-  {
-   "n": 2,
-   "title": "That White Christmas Song",
-   "artist": "Red Knuckles & the Trailblazers",
-   "sec": 182,
-   "yt": "PkCxpRPGcRM",
-   "frames": 13632
-  },
-  {
-   "n": 3,
-   "title": "Dantes' Paradise",
-   "artist": "Alison Brown Quartet",
-   "sec": 220,
-   "yt": "FGN0fy5ElrQ",
-   "frames": 16467
-  },
-  {
-   "n": 4,
-   "title": "Station Break",
-   "artist": "John Hartford",
-   "sec": 16,
-   "yt": "q7F--c5AsE4",
-   "frames": 1201
-  },
-  {
-   "n": 5,
-   "title": "Fly Trouble",
-   "artist": "John McEuen",
-   "sec": 152,
-   "yt": "",
-   "frames": 11375
-  },
-  {
-   "n": 6,
-   "title": "Jesus and Jones",
-   "artist": "Mack Geiger",
-   "sec": 206,
-   "yt": "",
-   "frames": 15415
-  },
-  {
-   "n": 7,
-   "title": "Ashgrove",
-   "artist": "Dave Alvin",
-   "sec": 377,
-   "yt": "62xJM6gGC44",
-   "frames": 28292
-  },
-  {
-   "n": 8,
-   "title": "Christmas Card From a Hooker in Minneapolis",
-   "artist": "Tom Waits",
-   "sec": 275,
-   "yt": "LRHPExyUxcQ",
-   "frames": 20643
-  },
-  {
-   "n": 9,
-   "title": "On a Quiet Night",
-   "artist": "Psychograss",
-   "sec": 226,
-   "yt": "fEVMf7xiZp8",
-   "frames": 16972
-  },
-  {
-   "n": 10,
-   "title": "Crazy ’Bout an Automobile (Every Woman I Know)",
-   "artist": "Ry Cooder",
-   "sec": 309,
-   "yt": "sXt0qoywqpI",
-   "frames": 23179
-  },
-  {
-   "n": 11,
-   "title": "Hard to Thrill",
-   "artist": "J.J. Cale & Eric Clapton",
-   "sec": 314,
-   "yt": "zMKNAT6z-Ow",
-   "frames": 23544
-  },
-  {
-   "n": 12,
-   "title": "Carrowkeel",
-   "artist": "Alison Brown & Séamus Egan",
-   "sec": 242,
-   "yt": "ZXqpVnoGw60",
-   "frames": 18132
-  },
-  {
-   "n": 13,
-   "title": "We Three Kings",
-   "artist": "Nitty Gritty Dirt Band",
-   "sec": 183,
-   "yt": "OB7XTgnjPK8",
-   "frames": 13750
-  },
-  {
-   "n": 14,
-   "title": "Jesus Loves Me (But He Can't Stand You)",
-   "artist": "Austin Lounge Lizards",
-   "sec": 181,
-   "yt": "Yw7iAo4ZLMM",
-   "frames": 13583
-  },
-  {
-   "n": 15,
-   "title": "Pour Brel",
-   "artist": "Tony Trischka",
-   "sec": 224,
-   "yt": "Y1pKhE_ChXE",
-   "frames": 16819
-  },
-  {
-   "n": 16,
-   "title": "Avondale",
-   "artist": "Tony Trischka",
-   "sec": 46,
-   "yt": "fKAzAWMCIMc",
-   "frames": 3430
-  },
-  {
-   "n": 17,
-   "title": "Remembering (Strawbs medley)",
-   "artist": "Strawbs",
-   "sec": 515,
-   "yt": "",
-   "frames": 38611
-  }
- ]
-},
-{
- "album": 100,
- "collection": "valentine",
- "cover": "VAL.webp",
- "sleeve": "",
- "artOk": true,
- "albumTitle": "Charley's Valentine's Special",
- "year": "",
- "spotify": "https://open.spotify.com/playlist/1YrxNu0mbRGejspFjUqBZ5",
- "youtube": "https://www.youtube.com/playlist?list=PLIMZwqNNyNcY",
- "photo": "",
- "id": "VAL-CD1",
- "disc": 1,
- "title": "Charley's Valentine's Special",
- "tracks": [
-  {
-   "n": 1,
-   "title": "Breakin' the Rules",
-   "artist": "Robbie Robertson",
-   "sec": 354,
-   "yt": "wfAr3U8D-DY",
-   "frames": 26585
-  },
-  {
-   "n": 2,
-   "title": "Please Be With Me",
-   "artist": "Tish Hinojosa",
-   "sec": 173,
-   "yt": "IjCwLpX_YJg",
-   "frames": 12966
-  },
-  {
-   "n": 3,
-   "title": "I Don’t Think You Love Me Anymore",
-   "artist": "Jesse Winchester",
-   "sec": 175,
-   "yt": "nYLtcdg843w",
-   "frames": 13092
-  },
-  {
-   "n": 4,
-   "title": "When I Hold You in My Arms",
-   "artist": "Neil Young",
-   "sec": 287,
-   "yt": "jUMF-vwSa_I",
-   "frames": 21521
-  },
-  {
-   "n": 5,
-   "title": "Train in the Distance",
-   "artist": "Paul Simon",
-   "sec": 315,
-   "yt": "0YUEziX25DQ",
-   "frames": 23590
-  },
-  {
-   "n": 6,
-   "title": "Why Should I Love You?",
-   "artist": "Kate Bush",
-   "sec": 304,
-   "yt": "I3QkkFpTggY",
-   "frames": 22834
-  },
-  {
-   "n": 7,
-   "title": "It Don't Bring You",
-   "artist": "Maura O’Connell",
-   "sec": 277,
-   "yt": "qUdrtBObYmw",
-   "frames": 20772
-  },
-  {
-   "n": 8,
-   "title": "I Don’t Want to Hear It Anymore",
-   "artist": "Dusty Springfield",
-   "sec": 194,
-   "yt": "u_faUPlenKg",
-   "frames": 14565
-  },
-  {
-   "n": 9,
-   "title": "More Love",
-   "artist": "Tim O’Brien",
-   "sec": 276,
-   "yt": "kHMb_fndb7k",
-   "frames": 20716
-  },
-  {
-   "n": 10,
-   "title": "If You Were the Woman and I Was the Man",
-   "artist": "John Prine",
-   "sec": 278,
-   "yt": "kKsKjiG4I0g",
-   "frames": 20883
-  },
-  {
-   "n": 11,
-   "title": "Real Good Friend",
-   "artist": "Greg Brown",
-   "sec": 237,
-   "yt": "w9v3pPVz2t8",
-   "frames": 17811
-  },
-  {
-   "n": 12,
-   "title": "That’s All",
-   "artist": "Eliane Elias",
-   "sec": 344,
-   "yt": "0Ej0zAdZDKo",
-   "frames": 25770
-  },
-  {
-   "n": 13,
-   "title": "Cry Me a River",
-   "artist": "Diana Krall",
-   "sec": 306,
-   "yt": "DIXAJM0Uc7o",
-   "frames": 22938
-  },
-  {
-   "n": 14,
-   "title": "Rene and Georgette Magritte With Their Dog After the War",
-   "artist": "Paul Simon",
-   "sec": 227,
-   "yt": "nQ7sL9rdl58",
-   "frames": 17048
-  }
- ]
-}
+ {
+  "album": 6,
+  "cover": "A06.webp",
+  "sleeve": "",
+  "artOk": true,
+  "albumTitle": "South by Southwest",
+  "year": "2007",
+  "spotify": "https://open.spotify.com/playlist/6wSjZB1VG0qy7QMuHCmiaG",
+  "youtube": "https://www.youtube.com/playlist?list=PLJo1K0VL_Lso",
+  "photo": "",
+  "id": "A06-CD1",
+  "disc": 1,
+  "title": "South by Southwest, Front",
+  "tracks": [
+   {
+    "n": 1,
+    "title": "When Dixie Stars Are Playing Peek-a-Boo",
+    "artist": "Leon Redbone",
+    "sec": 190,
+    "yt": "nuUdhDwh_m8",
+    "frames": 14214
+   },
+   {
+    "n": 2,
+    "title": "Lazybones",
+    "artist": "Hoagy Carmichael",
+    "sec": 189,
+    "yt": "ewuCgzAG85c",
+    "frames": 14140
+   },
+   {
+    "n": 3,
+    "title": "Riffin' at the Bar-B-Q",
+    "artist": "Nat King Cole",
+    "sec": 129,
+    "yt": "9qzzFajturs",
+    "frames": 9682
+   },
+   {
+    "n": 4,
+    "title": "How Far to the Horizon?",
+    "artist": "Jesse Winchester",
+    "sec": 142,
+    "yt": "UmYYbyzcYbw",
+    "frames": 10619
+   },
+   {
+    "n": 5,
+    "title": "I Can't Dance (I've Got Ants in My Pants)",
+    "artist": "Roy Newman",
+    "sec": 180,
+    "yt": "_hEgzWrrp7g",
+    "frames": 13482
+   },
+   {
+    "n": 6,
+    "title": "This Ol' Cowboy",
+    "artist": "Asleep at the Wheel",
+    "sec": 324,
+    "yt": "f1ddezsfv2g",
+    "frames": 24293
+   },
+   {
+    "n": 7,
+    "title": "Manger 6",
+    "artist": "Bob Rivers",
+    "sec": 51,
+    "yt": "8Hbwq2IUams",
+    "frames": 3806
+   },
+   {
+    "n": 8,
+    "title": "Christmas Wish",
+    "artist": "NRBQ",
+    "sec": 177,
+    "yt": "iBct8i71d40",
+    "frames": 13256
+   },
+   {
+    "n": 9,
+    "title": "How Come My Dog Don't Bark When You Come 'Round",
+    "artist": "Dr. John",
+    "sec": 256,
+    "yt": "z0U_UxoFPOQ",
+    "frames": 19191
+   },
+   {
+    "n": 10,
+    "title": "Minglewood Blues",
+    "artist": "John Sebastian and the J Band with Geoff Muldaur",
+    "sec": 232,
+    "yt": "D_nQS3XurlE",
+    "frames": 17373
+   },
+   {
+    "n": 11,
+    "title": "The Ragpicker's Dream",
+    "artist": "Mark Knopfler",
+    "sec": 267,
+    "yt": "TWJjRGZUDOQ",
+    "frames": 20006
+   },
+   {
+    "n": 12,
+    "title": "Joy",
+    "artist": "Harry Nilsson",
+    "sec": 231,
+    "yt": "d6dNOtt0oEg",
+    "frames": 17303
+   },
+   {
+    "n": 13,
+    "title": "Blowin' Like a Bandit",
+    "artist": "Guy Clark",
+    "sec": 166,
+    "yt": "dV-2YI3L9q0",
+    "frames": 12455
+   },
+   {
+    "n": 14,
+    "title": "The Magical Kingdom of Claus",
+    "artist": "Bob Rivers",
+    "sec": 359,
+    "yt": "-PmzzmphyXY",
+    "frames": 26937
+   },
+   {
+    "n": 15,
+    "title": "If I Only Had a Brain (Take 6)",
+    "artist": "Uncle Charley",
+    "sec": 129,
+    "yt": "",
+    "frames": 9689
+   },
+   {
+    "n": 16,
+    "title": "Feliz Navidad",
+    "artist": "Asleep at the Wheel featuring Tish Hinojosa and Ray Benson",
+    "sec": 247,
+    "yt": "tBzH-J0x95s",
+    "frames": 18529
+   },
+   {
+    "n": 17,
+    "title": "Hold On",
+    "artist": "J.J. Cale",
+    "sec": 119,
+    "yt": "My1_VxhMUl4",
+    "frames": 8940
+   }
+  ]
+ },
+ {
+  "album": 6,
+  "cover": "A06.webp",
+  "sleeve": "",
+  "artOk": true,
+  "albumTitle": "South by Southwest",
+  "year": "2007",
+  "spotify": "https://open.spotify.com/playlist/6wSjZB1VG0qy7QMuHCmiaG",
+  "youtube": "https://www.youtube.com/playlist?list=PLJo1K0VL_Lso",
+  "photo": "",
+  "id": "A06-CD2",
+  "disc": 2,
+  "title": "South by Southwest, Back",
+  "tracks": [
+   {
+    "n": 1,
+    "title": "At the Chocolate Bon Bon Ball",
+    "artist": "Leon Redbone",
+    "sec": 163,
+    "yt": "GiXRh748vGI",
+    "frames": 12262
+   },
+   {
+    "n": 2,
+    "title": "That Blue Eyed Baby From Memphis",
+    "artist": "Don Redman",
+    "sec": 176,
+    "yt": "MhYViH9LSmc",
+    "frames": 13227
+   },
+   {
+    "n": 3,
+    "title": "Pork Chops",
+    "artist": "The Dorsets",
+    "sec": 195,
+    "yt": "rWcL2uTzp68",
+    "frames": 14620
+   },
+   {
+    "n": 4,
+    "title": "Talk Memphis",
+    "artist": "Toni Price",
+    "sec": 230,
+    "yt": "itXdnIIlHsw",
+    "frames": 17227
+   },
+   {
+    "n": 5,
+    "title": "I Still Write Your Name in the Snow",
+    "artist": "Chet Atkins",
+    "sec": 185,
+    "yt": "sRQQE8720zY",
+    "frames": 13850
+   },
+   {
+    "n": 6,
+    "title": "How Long Do I Have to Wait for You? (radio edit)",
+    "artist": "Sharon Jones & the Dap-Kings",
+    "sec": 190,
+    "yt": "",
+    "frames": 14217
+   },
+   {
+    "n": 7,
+    "title": "Mercy Mercy Me (The Ecology)",
+    "artist": "Ottmar Liebert & Luna Negra",
+    "sec": 252,
+    "yt": "OaIDcloHSXc",
+    "frames": 18880
+   },
+   {
+    "n": 8,
+    "title": "Fish and Whistle",
+    "artist": "John Prine",
+    "sec": 199,
+    "yt": "QYxlxYSCvFg",
+    "frames": 14903
+   },
+   {
+    "n": 9,
+    "title": "Alligator Wine",
+    "artist": "Screamin' Jay Hawkins",
+    "sec": 227,
+    "yt": "l_mMPB4Bgig",
+    "frames": 17000
+   },
+   {
+    "n": 10,
+    "title": "I Remember You",
+    "artist": "Slim Whitman",
+    "sec": 128,
+    "yt": "UXYMAWn1YKs",
+    "frames": 9580
+   },
+   {
+    "n": 11,
+    "title": "Ain't No Grave",
+    "artist": "Crooked Still",
+    "sec": 208,
+    "yt": "py_mHp1g0Bo",
+    "frames": 15563
+   },
+   {
+    "n": 12,
+    "title": "Banjo Players in Heaven",
+    "artist": "Austin Lounge Lizards",
+    "sec": 158,
+    "yt": "QXeotccjEHc",
+    "frames": 11869
+   },
+   {
+    "n": 13,
+    "title": "Chill Out (Things Gonna Change)",
+    "artist": "John Lee Hooker",
+    "sec": 294,
+    "yt": "E5u-_-3_DM4",
+    "frames": 22079
+   },
+   {
+    "n": 14,
+    "title": "Meet Me in Memphis",
+    "artist": "Jimmy Buffett",
+    "sec": 296,
+    "yt": "vB01Cz3rATo",
+    "frames": 22215
+   },
+   {
+    "n": 15,
+    "title": "Save the Bones for Henry Jones",
+    "artist": "Nat King Cole",
+    "sec": 167,
+    "yt": "d4gGbEEokzc",
+    "frames": 12558
+   },
+   {
+    "n": 16,
+    "title": "At the Christmas Ball",
+    "artist": "Geoff Muldaur",
+    "sec": 203,
+    "yt": "lBnwj5AJLu0",
+    "frames": 15190
+   },
+   {
+    "n": 17,
+    "title": "Between the Devil and the Deep Blue Sea",
+    "artist": "George Harrison",
+    "sec": 155,
+    "yt": "33IN05TTJqI",
+    "frames": 11615
+   }
+  ]
+ },
+ {
+  "album": 7,
+  "cover": "A07.webp",
+  "sleeve": "A07-sleeve.webp",
+  "artOk": true,
+  "albumTitle": "",
+  "year": "2006",
+  "spotify": "https://open.spotify.com/playlist/4TzNGnZiEf3n5KhN20okKC",
+  "youtube": "https://www.youtube.com/playlist?list=PLZJzTUweBE-I",
+  "photo": "",
+  "id": "A07-CD1",
+  "disc": 1,
+  "title": "Christmas 2006, Disc 1",
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Winterwhite",
+    "artist": "The Nitty Gritty Dirt Band",
+    "sec": 83,
+    "yt": "r79QI_cyZk8",
+    "frames": 6214
+   },
+   {
+    "n": 2,
+    "title": "Raleigh-Durham Reel",
+    "artist": "The Nitty Gritty Dirt Band",
+    "sec": 131,
+    "yt": "DDoUWOtV-Fo",
+    "frames": 9839
+   },
+   {
+    "n": 3,
+    "title": "Barnyard Dance",
+    "artist": "Steve Goodman",
+    "sec": 154,
+    "yt": "",
+    "frames": 11542
+   },
+   {
+    "n": 4,
+    "title": "Sliding Down",
+    "artist": "Edgar Meyer with Béla Fleck and Mike Marshall",
+    "sec": 283,
+    "yt": "3ee4ZnZaEi4",
+    "frames": 21239
+   },
+   {
+    "n": 5,
+    "title": "It’s a Beautiful Life",
+    "artist": "Jerry Douglas",
+    "sec": 237,
+    "yt": "buUnzTXuHow",
+    "frames": 17749
+   },
+   {
+    "n": 6,
+    "title": "Rain on Oliviatown",
+    "artist": "Jerry Douglas",
+    "sec": 128,
+    "yt": "WY7Isio2Sf8",
+    "frames": 9602
+   },
+   {
+    "n": 7,
+    "title": "Santa Baby",
+    "artist": "Eartha Kitt",
+    "sec": 207,
+    "yt": "ayd9AOwZJvg",
+    "frames": 15523
+   },
+   {
+    "n": 8,
+    "title": "I Miss Everyone",
+    "artist": "John Gorka",
+    "sec": 256,
+    "yt": "GPFraQZkI-A",
+    "frames": 19222
+   },
+   {
+    "n": 9,
+    "title": "Whispering Grass",
+    "artist": "Sandy Denny",
+    "sec": 242,
+    "yt": "pBgixw5o4ZY",
+    "frames": 18128
+   },
+   {
+    "n": 10,
+    "title": "That Old Christmas Moon",
+    "artist": "Leon Redbone",
+    "sec": 221,
+    "yt": "",
+    "frames": 16568
+   },
+   {
+    "n": 11,
+    "title": "Daddy Was A Sailor",
+    "artist": "The Nitty Gritty Dirt Band",
+    "sec": 176,
+    "yt": "RZoJIOK_PnE",
+    "frames": 13228
+   },
+   {
+    "n": 12,
+    "title": "Ukulele Lady",
+    "artist": "Arlo Guthrie",
+    "sec": 206,
+    "yt": "5qo8G7oCVgY",
+    "frames": 15453
+   },
+   {
+    "n": 13,
+    "title": "Talk Backwards",
+    "artist": "Steve Goodman",
+    "sec": 154,
+    "yt": "eew457owkzo",
+    "frames": 11531
+   },
+   {
+    "n": 14,
+    "title": "Memphis Women",
+    "artist": "Bastard Sons of Johnny Cash",
+    "sec": 305,
+    "yt": "_QAyKIm0Dag",
+    "frames": 22883
+   },
+   {
+    "n": 15,
+    "title": "Hillbillies in a Haunted House",
+    "artist": "Austin Lounge Lizards",
+    "sec": 278,
+    "yt": "XqtVktSTRp8",
+    "frames": 20821
+   },
+   {
+    "n": 16,
+    "title": "Talk Memphis",
+    "artist": "Jesse Winchester",
+    "sec": 198,
+    "yt": "GD9aWhgb714",
+    "frames": 14826
+   },
+   {
+    "n": 17,
+    "title": "Sleep Walk",
+    "artist": "Santo & Johnny",
+    "sec": 140,
+    "yt": "",
+    "frames": 10480
+   },
+   {
+    "n": 18,
+    "title": "Lemon Chimes",
+    "artist": "The Dillards",
+    "sec": 201,
+    "yt": "MiFTnag-YmA",
+    "frames": 15094
+   }
+  ]
+ },
+ {
+  "album": 7,
+  "cover": "A07.webp",
+  "sleeve": "",
+  "artOk": true,
+  "albumTitle": "",
+  "year": "2006",
+  "spotify": "https://open.spotify.com/playlist/4TzNGnZiEf3n5KhN20okKC",
+  "youtube": "https://www.youtube.com/playlist?list=PLZJzTUweBE-I",
+  "photo": "",
+  "id": "A07-CD2",
+  "disc": 2,
+  "title": "Christmas 2006, Disc 2",
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Chim-Chim-Cher-ee",
+    "artist": "The Seldom Scene",
+    "sec": 85,
+    "yt": "SMToHW9M57E",
+    "frames": 6363
+   },
+   {
+    "n": 2,
+    "title": "Out of the Snow",
+    "artist": "The Amazing Rhythm Aces",
+    "sec": 222,
+    "yt": "TaJfo7gncvA",
+    "frames": 16617
+   },
+   {
+    "n": 3,
+    "title": "Chicken Cordon Blues",
+    "artist": "Steve Goodman",
+    "sec": 182,
+    "yt": "",
+    "frames": 13663
+   },
+   {
+    "n": 4,
+    "title": "Saint Genevieve",
+    "artist": "Alison Brown",
+    "sec": 244,
+    "yt": "yKBHZsizBCQ",
+    "frames": 18337
+   },
+   {
+    "n": 5,
+    "title": "Forty Years Old and I'm Livin' in My Mom's Garage",
+    "artist": "Austin Lounge Lizards",
+    "sec": 205,
+    "yt": "JYAtjl-dmMk",
+    "frames": 15387
+   },
+   {
+    "n": 6,
+    "title": "Mississippi Serenade",
+    "artist": "Greg Brown",
+    "sec": 223,
+    "yt": "jIpZqS2gviw",
+    "frames": 16704
+   },
+   {
+    "n": 7,
+    "title": "Light of the Stable",
+    "artist": "Emmylou Harris",
+    "sec": 153,
+    "yt": "yw0IFPs1Umw",
+    "frames": 11483
+   },
+   {
+    "n": 8,
+    "title": "Single Saddle",
+    "artist": "The Dillards",
+    "sec": 80,
+    "yt": "WaonCm9navk",
+    "frames": 6014
+   },
+   {
+    "n": 9,
+    "title": "I Will Walk With You",
+    "artist": "John Fogerty",
+    "sec": 185,
+    "yt": "eCn4SbU7k0g",
+    "frames": 13841
+   },
+   {
+    "n": 10,
+    "title": "Resign Yourself to Me",
+    "artist": "The Nitty Gritty Dirt Band",
+    "sec": 170,
+    "yt": "1DHgRUhpHqg",
+    "frames": 12740
+   },
+   {
+    "n": 11,
+    "title": "Nothin' for Christmas",
+    "artist": "Eartha Kitt",
+    "sec": 158,
+    "yt": "",
+    "frames": 11862
+   },
+   {
+    "n": 12,
+    "title": "Yellow Snow! Yellow Snow! Yellow Snow!",
+    "artist": "Bob Rivers",
+    "sec": 152,
+    "yt": "Zw1p1am8D84",
+    "frames": 11392
+   },
+   {
+    "n": 13,
+    "title": "Find Out in Time",
+    "artist": "Poco",
+    "sec": 201,
+    "yt": "dN_IGbvXIEQ",
+    "frames": 15077
+   },
+   {
+    "n": 14,
+    "title": "Buffalo Nickel",
+    "artist": "Béla Fleck",
+    "sec": 281,
+    "yt": "pcU2NjizOVU",
+    "frames": 21043
+   },
+   {
+    "n": 15,
+    "title": "Rio Grande",
+    "artist": "Dave Alvin",
+    "sec": 266,
+    "yt": "YrWWHWTXU5U",
+    "frames": 19932
+   }
+  ]
+ },
+ {
+  "album": 7,
+  "cover": "A07.webp",
+  "sleeve": "",
+  "artOk": true,
+  "albumTitle": "",
+  "year": "2006",
+  "spotify": "https://open.spotify.com/playlist/4TzNGnZiEf3n5KhN20okKC",
+  "youtube": "https://www.youtube.com/playlist?list=PLZJzTUweBE-I",
+  "photo": "",
+  "id": "A07-CD3",
+  "disc": 3,
+  "title": "Christmas 2006, Disc 3",
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Dark Eyes",
+    "artist": "Judy Collins",
+    "sec": 268,
+    "yt": "N5WIdaDTvE4",
+    "frames": 20065
+   },
+   {
+    "n": 2,
+    "title": "That White Christmas Song",
+    "artist": "Red Knuckles & the Trailblazers",
+    "sec": 182,
+    "yt": "PkCxpRPGcRM",
+    "frames": 13632
+   },
+   {
+    "n": 3,
+    "title": "Dantes' Paradise",
+    "artist": "Alison Brown Quartet",
+    "sec": 220,
+    "yt": "FGN0fy5ElrQ",
+    "frames": 16467
+   },
+   {
+    "n": 4,
+    "title": "Station Break",
+    "artist": "John Hartford",
+    "sec": 16,
+    "yt": "q7F--c5AsE4",
+    "frames": 1201
+   },
+   {
+    "n": 5,
+    "title": "Fly Trouble",
+    "artist": "John McEuen",
+    "sec": 152,
+    "yt": "",
+    "frames": 11375
+   },
+   {
+    "n": 6,
+    "title": "Jesus and Jones",
+    "artist": "Mack Geiger",
+    "sec": 206,
+    "yt": "",
+    "frames": 15415
+   },
+   {
+    "n": 7,
+    "title": "Ashgrove",
+    "artist": "Dave Alvin",
+    "sec": 377,
+    "yt": "62xJM6gGC44",
+    "frames": 28292
+   },
+   {
+    "n": 8,
+    "title": "Christmas Card From a Hooker in Minneapolis",
+    "artist": "Tom Waits",
+    "sec": 275,
+    "yt": "LRHPExyUxcQ",
+    "frames": 20643
+   },
+   {
+    "n": 9,
+    "title": "On a Quiet Night",
+    "artist": "Psychograss",
+    "sec": 226,
+    "yt": "fEVMf7xiZp8",
+    "frames": 16972
+   },
+   {
+    "n": 10,
+    "title": "Crazy ’Bout an Automobile (Every Woman I Know)",
+    "artist": "Ry Cooder",
+    "sec": 309,
+    "yt": "sXt0qoywqpI",
+    "frames": 23179
+   },
+   {
+    "n": 11,
+    "title": "Hard to Thrill",
+    "artist": "J.J. Cale & Eric Clapton",
+    "sec": 314,
+    "yt": "zMKNAT6z-Ow",
+    "frames": 23544
+   },
+   {
+    "n": 12,
+    "title": "Carrowkeel",
+    "artist": "Alison Brown & Séamus Egan",
+    "sec": 242,
+    "yt": "ZXqpVnoGw60",
+    "frames": 18132
+   },
+   {
+    "n": 13,
+    "title": "We Three Kings",
+    "artist": "Nitty Gritty Dirt Band",
+    "sec": 183,
+    "yt": "OB7XTgnjPK8",
+    "frames": 13750
+   },
+   {
+    "n": 14,
+    "title": "Jesus Loves Me (But He Can't Stand You)",
+    "artist": "Austin Lounge Lizards",
+    "sec": 181,
+    "yt": "Yw7iAo4ZLMM",
+    "frames": 13583
+   },
+   {
+    "n": 15,
+    "title": "Pour Brel",
+    "artist": "Tony Trischka",
+    "sec": 224,
+    "yt": "Y1pKhE_ChXE",
+    "frames": 16819
+   },
+   {
+    "n": 16,
+    "title": "Avondale",
+    "artist": "Tony Trischka",
+    "sec": 46,
+    "yt": "fKAzAWMCIMc",
+    "frames": 3430
+   },
+   {
+    "n": 17,
+    "title": "Remembering (Strawbs medley)",
+    "artist": "Strawbs",
+    "sec": 515,
+    "yt": "",
+    "frames": 38611
+   }
+  ]
+ },
+ {
+  "album": 8,
+  "cover": "A08.webp",
+  "sleeve": "",
+  "artOk": true,
+  "albumTitle": "Charley's 2008 Holiday Tunes & Assorted Fish Stories",
+  "year": "2008",
+  "spotify": "",
+  "youtube": "",
+  "photo": "",
+  "id": "A08-CD1",
+  "disc": 1,
+  "title": "Charley's 2008 Holiday Tunes & Assorted Fish Stories, Front",
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Carol and the Kings",
+    "artist": "Alison Brown Quartet with Joe Craven",
+    "sec": 311,
+    "yt": "zTtgXUorpiA"
+   },
+   {
+    "n": 2,
+    "title": "Champagne Charlie",
+    "artist": "Leon Redbone",
+    "sec": 176,
+    "yt": "pnNEXcLNUxo"
+   },
+   {
+    "n": 3,
+    "title": "Boom Boom",
+    "artist": "John Lee Hooker",
+    "sec": 161,
+    "yt": "5udUHX48774"
+   },
+   {
+    "n": 4,
+    "title": "Second Hand Store",
+    "artist": "Joe Walsh",
+    "sec": 216,
+    "yt": "9uzCuP4_72U"
+   },
+   {
+    "n": 5,
+    "title": "Hot Chili",
+    "artist": "Steve Miller Band",
+    "sec": 207,
+    "yt": "28sjf7-_WK4"
+   },
+   {
+    "n": 6,
+    "title": "You're a Mean One, Mr. Grinch",
+    "artist": "Aimee Mann with Grant-Lee Phillips",
+    "sec": 208,
+    "yt": "j-GxZ7Akl_U"
+   },
+   {
+    "n": 7,
+    "title": "Santa Stole My Baby",
+    "artist": "Leroy Bocchieri of JoyWire",
+    "sec": 167,
+    "yt": "llSerEsb5BA"
+   },
+   {
+    "n": 8,
+    "title": "It's Dangerous Out There",
+    "artist": "Bill Morrissey",
+    "sec": 180,
+    "yt": "4i6GO-OR5Zs"
+   },
+   {
+    "n": 9,
+    "title": "Hey Ho",
+    "artist": "Tracy Grammer",
+    "sec": 230,
+    "yt": "9JKYl71t464"
+   },
+   {
+    "n": 10,
+    "title": "While My Guitar Gently Weeps",
+    "artist": "Jake Shimabukuro",
+    "sec": 246,
+    "yt": "76xP-Mx5TkE"
+   },
+   {
+    "n": 11,
+    "title": "Christmas Must Be Tonight",
+    "artist": "The Band",
+    "sec": 215,
+    "yt": "vBlLN5HQJhY"
+   },
+   {
+    "n": 12,
+    "title": "I Like to Sleep Late in the Morning",
+    "artist": "David Bromberg",
+    "sec": 206,
+    "yt": "Ixaebnjj3fw"
+   },
+   {
+    "n": 13,
+    "title": "I'm Just Living for Me",
+    "artist": "Artist not known yet",
+    "sec": 0,
+    "yt": ""
+   }
+  ]
+ },
+ {
+  "album": 8,
+  "cover": "A08.webp",
+  "sleeve": "",
+  "artOk": true,
+  "albumTitle": "Charley's 2008 Holiday Tunes & Assorted Fish Stories",
+  "year": "2008",
+  "spotify": "",
+  "youtube": "",
+  "photo": "",
+  "id": "A08-CD2",
+  "disc": 2,
+  "title": "Charley's 2008 Holiday Tunes & Assorted Fish Stories, Back",
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Christmas Don't Be Late",
+    "artist": "Alison Brown Quartet with Joe Craven",
+    "sec": 215,
+    "yt": "IjH5fA-lxBo"
+   },
+   {
+    "n": 2,
+    "title": "Hillbilly Hula Gal",
+    "artist": "Junior Brown",
+    "sec": 149,
+    "yt": "SWauu9xkUdM"
+   },
+   {
+    "n": 3,
+    "title": "Need Your Love So Bad",
+    "artist": "Little Willie John",
+    "sec": 136,
+    "yt": "nkIz-pf2uqc"
+   },
+   {
+    "n": 4,
+    "title": "In a Perfect World",
+    "artist": "Hans Olson",
+    "sec": 180,
+    "yt": "MNWwE6MSo_E"
+   },
+   {
+    "n": 5,
+    "title": "The Rhythm of the Saints",
+    "artist": "Paul Simon",
+    "sec": 253,
+    "yt": "-0MuckJUILs"
+   },
+   {
+    "n": 6,
+    "title": "Such a Night",
+    "artist": "David Bromberg",
+    "sec": 283,
+    "yt": "IpltPoJ1PS4"
+   },
+   {
+    "n": 7,
+    "title": "Five Kinds of Snow",
+    "artist": "Joel Mabus",
+    "sec": 192,
+    "yt": "3-novbDeKG4"
+   },
+   {
+    "n": 8,
+    "title": "Is This Love",
+    "artist": "Sam Bush",
+    "sec": 319,
+    "yt": "tt4NPBpgehg"
+   },
+   {
+    "n": 9,
+    "title": "The End Is Not in Sight",
+    "artist": "Jesse Winchester",
+    "sec": 159,
+    "yt": "nU3h6YANwo4"
+   },
+   {
+    "n": 10,
+    "title": "Girl",
+    "artist": "Doyle Dykes",
+    "sec": 229,
+    "yt": "8zZ6Da4ho6k"
+   },
+   {
+    "n": 11,
+    "title": "Between the Devil and the Deep Blue Sea",
+    "artist": "Ella Fitzgerald",
+    "sec": 144,
+    "yt": "5d1QYTgZNqo"
+   },
+   {
+    "n": 12,
+    "title": "Chipmunks Roasting on an Open Fire",
+    "artist": "Bob Rivers",
+    "sec": 200,
+    "yt": "IOJl6BoFI6w"
+   },
+   {
+    "n": 13,
+    "title": "Brave New World",
+    "artist": "Steve Miller Band",
+    "sec": 211,
+    "yt": "IOf4i-Ymxho"
+   },
+   {
+    "n": 14,
+    "title": "Good Year",
+    "artist": "Chris Hillman & Herb Pedersen",
+    "sec": 191,
+    "yt": "HnwG4IImB_Q"
+   },
+   {
+    "n": 15,
+    "title": "On Christmas Eve",
+    "artist": "John Hartford",
+    "sec": 194,
+    "yt": "vcjDKCT7zC4"
+   },
+   {
+    "n": 16,
+    "title": "Ice Fishing",
+    "artist": "Bill Morrissey",
+    "sec": 192,
+    "yt": "WviZtOXlup0"
+   },
+   {
+    "n": 17,
+    "title": "Let It Snow! Let It Snow! Let It Snow!",
+    "artist": "Sam Bush",
+    "sec": 251,
+    "yt": "Lff9Vaut67Q"
+   }
+  ]
+ },
+ {
+  "album": 100,
+  "collection": "valentine",
+  "cover": "VAL.webp",
+  "sleeve": "",
+  "artOk": true,
+  "albumTitle": "Charley's Valentine's Special",
+  "year": "",
+  "spotify": "https://open.spotify.com/playlist/1YrxNu0mbRGejspFjUqBZ5",
+  "youtube": "https://www.youtube.com/playlist?list=PLIMZwqNNyNcY",
+  "photo": "",
+  "id": "VAL-CD1",
+  "disc": 1,
+  "title": "Charley's Valentine's Special",
+  "tracks": [
+   {
+    "n": 1,
+    "title": "Breakin' the Rules",
+    "artist": "Robbie Robertson",
+    "sec": 354,
+    "yt": "wfAr3U8D-DY",
+    "frames": 26585
+   },
+   {
+    "n": 2,
+    "title": "Please Be With Me",
+    "artist": "Tish Hinojosa",
+    "sec": 173,
+    "yt": "IjCwLpX_YJg",
+    "frames": 12966
+   },
+   {
+    "n": 3,
+    "title": "I Don’t Think You Love Me Anymore",
+    "artist": "Jesse Winchester",
+    "sec": 175,
+    "yt": "nYLtcdg843w",
+    "frames": 13092
+   },
+   {
+    "n": 4,
+    "title": "When I Hold You in My Arms",
+    "artist": "Neil Young",
+    "sec": 287,
+    "yt": "jUMF-vwSa_I",
+    "frames": 21521
+   },
+   {
+    "n": 5,
+    "title": "Train in the Distance",
+    "artist": "Paul Simon",
+    "sec": 315,
+    "yt": "0YUEziX25DQ",
+    "frames": 23590
+   },
+   {
+    "n": 6,
+    "title": "Why Should I Love You?",
+    "artist": "Kate Bush",
+    "sec": 304,
+    "yt": "I3QkkFpTggY",
+    "frames": 22834
+   },
+   {
+    "n": 7,
+    "title": "It Don't Bring You",
+    "artist": "Maura O’Connell",
+    "sec": 277,
+    "yt": "qUdrtBObYmw",
+    "frames": 20772
+   },
+   {
+    "n": 8,
+    "title": "I Don’t Want to Hear It Anymore",
+    "artist": "Dusty Springfield",
+    "sec": 194,
+    "yt": "u_faUPlenKg",
+    "frames": 14565
+   },
+   {
+    "n": 9,
+    "title": "More Love",
+    "artist": "Tim O’Brien",
+    "sec": 276,
+    "yt": "kHMb_fndb7k",
+    "frames": 20716
+   },
+   {
+    "n": 10,
+    "title": "If You Were the Woman and I Was the Man",
+    "artist": "John Prine",
+    "sec": 278,
+    "yt": "kKsKjiG4I0g",
+    "frames": 20883
+   },
+   {
+    "n": 11,
+    "title": "Real Good Friend",
+    "artist": "Greg Brown",
+    "sec": 237,
+    "yt": "w9v3pPVz2t8",
+    "frames": 17811
+   },
+   {
+    "n": 12,
+    "title": "That’s All",
+    "artist": "Eliane Elias",
+    "sec": 344,
+    "yt": "0Ej0zAdZDKo",
+    "frames": 25770
+   },
+   {
+    "n": 13,
+    "title": "Cry Me a River",
+    "artist": "Diana Krall",
+    "sec": 306,
+    "yt": "DIXAJM0Uc7o",
+    "frames": 22938
+   },
+   {
+    "n": 14,
+    "title": "Rene and Georgette Magritte With Their Dog After the War",
+    "artist": "Paul Simon",
+    "sec": 227,
+    "yt": "nQ7sL9rdl58",
+    "frames": 17048
+   }
+  ]
+ }
 ];
